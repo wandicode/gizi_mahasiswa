@@ -1,0 +1,77 @@
+.gm-chart-wrap {
+  position: relative;
+  margin: 0.5rem auto;
+  width: 100%;
+  max-width: 280px;
+  height: 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gm-chevron-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  display: block;
+}
+
+.gm-chevron-slice {
+  cursor: pointer;
+  stroke: #ffffff;
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  transition:
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.25s ease,
+    opacity 0.2s ease;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.gm-chevron-slice:hover,
+.gm-chevron-slice.is-active {
+  filter: drop-shadow(0 10px 16px rgba(18, 38, 63, 0.22));
+}
+
+.gm-chevron-slice.is-placeholder {
+  cursor: default;
+}
+
+.gm-chart-tooltip {
+  position: fixed;
+  z-index: 1080;
+  pointer-events: none;
+  background: rgba(30, 39, 70, 0.96);
+  color: #ffffff;
+  padding: 0.45rem 0.7rem;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  opacity: 0;
+  transform: translate(-50%, calc(-100% - 12px));
+  transition: opacity 0.15s ease;
+  white-space: nowrap;
+}
+
+.gm-chart-tooltip.show {
+  opacity: 1;
+}
+
+.gm-chart-empty {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: var(--gm-text-muted, #6c757d);
+  font-size: 0.875rem;
+  pointer-events: none;
+  line-height: 1.35;
+}
+
+.gm-chart-legend {
+  margin-top: 1.25rem;
+  padding-top: 0.5rem;
+}

@@ -1,0 +1,120 @@
+.gm-modern-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+}
+
+.gm-modern-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 0.65rem;
+  min-width: 740px;
+}
+
+.gm-modern-table thead th {
+  border: none;
+  background-color: #f1f4f8;
+  color: #3a4256;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.85rem 1.1rem;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.gm-modern-table thead th:first-child {
+  background-color: #909ba8;
+  color: #ffffff;
+  text-align: left;
+  border-top-left-radius: 12px;
+  border-bottom-left-radius: 12px;
+  width: 22%;
+}
+
+.gm-modern-table thead th:last-child {
+  border-top-right-radius: 12px;
+  border-bottom-right-radius: 12px;
+  text-align: right;
+}
+
+.gm-modern-table tbody tr {
+  transition:
+    transform 0.16s ease,
+    filter 0.16s ease;
+}
+
+.gm-modern-table tbody tr:hover {
+  transform: translateY(-2px);
+  filter: brightness(0.985);
+}
+
+.gm-modern-table tbody td {
+  border: none;
+  padding: 0.85rem 1.1rem;
+  font-size: 0.88rem;
+  color: #2a2f3d;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.gm-modern-table tbody td:first-child {
+  color: #ffffff;
+  font-weight: 600;
+  text-align: left;
+  border-top-left-radius: 12px;
+  border-bottom-left-radius: 12px;
+}
+
+.gm-modern-table tbody td:last-child {
+  border-top-right-radius: 12px;
+  border-bottom-right-radius: 12px;
+  text-align: right;
+}
+
+/* Variasi warna per baris ala Modern Table Layout */
+.gm-row-ungu td {
+  background-color: #f6effb;
+}
+.gm-row-ungu td:first-child {
+  background-color: #b47ede;
+}
+
+.gm-row-lavender td {
+  background-color: #ece9fc;
+}
+.gm-row-lavender td:first-child {
+  background-color: #9d90ec;
+}
+
+.gm-row-biru td {
+  background-color: #ebf2fe;
+}
+.gm-row-biru td:first-child {
+  background-color: #7ea6f6;
+}
+
+.gm-row-langit td {
+  background-color: #e8f4fd;
+}
+.gm-row-langit td:first-child {
+  background-color: #63b5f6;
+}
+
+.gm-row-cyan td {
+  background-color: #e6f6fc;
+}
+.gm-row-cyan td:first-child {
+  background-color: #29b6f6;
+}
+
+.gm-table-highlight {
+  font-weight: 700;
+  color: #198754;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.gm-modern-table .btn-outline-danger {
+  background-color: #ffffff;
+  border-radius: 8px;
+}

@@ -1,0 +1,343 @@
+/* Tombol Switch Light / Dark di Topbar */
+.gm-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background-color: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  cursor: pointer;
+  transition:
+    background-color 0.18s ease,
+    transform 0.18s ease,
+    border-color 0.18s ease;
+  flex-shrink: 0;
+}
+
+.gm-theme-toggle:hover {
+  background-color: rgba(255, 255, 255, 0.24);
+  border-color: rgba(255, 255, 255, 0.45);
+  transform: translateY(-1px);
+}
+
+.gm-theme-toggle svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Mode Gelap (Dark Theme) */
+html.gm-dark-mode body {
+  background-color: #0f172a;
+  color: #e2e8f0;
+}
+
+html.gm-dark-mode .gm-topbar {
+  background-color: #0f4c9c;
+  box-shadow: 0 2px 12px rgba(2, 6, 23, 0.45);
+}
+
+html.gm-dark-mode .gm-sidebar {
+  background-color: #111827;
+  color: #cbd5e1;
+}
+
+html.gm-dark-mode .gm-sidebar .nav-link {
+  color: rgba(226, 232, 240, 0.78);
+}
+
+html.gm-dark-mode .gm-sidebar .nav-link:hover {
+  background-color: rgba(255, 255, 255, 0.07);
+  color: #ffffff;
+}
+
+html.gm-dark-mode .gm-sidebar .nav-link.active {
+  background-color: #1572e8;
+  color: #ffffff;
+}
+
+html.gm-dark-mode .card {
+  background-color: #1e293b;
+  border-color: #334155;
+  color: #f1f5f9;
+  box-shadow: 0 6px 22px rgba(2, 6, 23, 0.35);
+}
+
+html.gm-dark-mode .card:hover {
+  border-color: #475569;
+  box-shadow: 0 10px 28px rgba(2, 6, 23, 0.48);
+}
+
+html.gm-dark-mode footer {
+  background-color: #1e293b !important;
+  border-color: #334155 !important;
+  color: #94a3b8 !important;
+}
+
+html.gm-dark-mode .text-muted {
+  color: #94a3b8 !important;
+}
+
+html.gm-dark-mode .text-dark {
+  color: #f1f5f9 !important;
+}
+
+html.gm-dark-mode .text-secondary {
+  color: #cbd5e1 !important;
+}
+
+html.gm-dark-mode .bg-light,
+html.gm-dark-mode .bg-white,
+html.gm-dark-mode .table-light {
+  background-color: #273549 !important;
+  color: #e2e8f0 !important;
+}
+
+html.gm-dark-mode .dropdown-menu {
+  background-color: #1e293b;
+  border-color: #334155;
+  color: #e2e8f0;
+}
+
+html.gm-dark-mode .dropdown-item {
+  color: #e2e8f0;
+}
+
+html.gm-dark-mode .dropdown-item:hover {
+  background-color: #334155;
+  color: #ffffff;
+}
+
+/* Mode Gelap untuk Modal & Form Input */
+html.gm-dark-mode .modal-content {
+  background-color: #1e293b;
+  color: #f1f5f9;
+  border: 1px solid #334155;
+}
+
+html.gm-dark-mode .modal-header,
+html.gm-dark-mode .modal-footer {
+  border-color: #334155;
+}
+
+html.gm-dark-mode .modal-title,
+html.gm-dark-mode .modal-body label,
+html.gm-dark-mode .modal-body .form-label {
+  color: #e2e8f0 !important;
+}
+
+html.gm-dark-mode .modal-body .form-control,
+html.gm-dark-mode .modal-body .form-select {
+  background-color: #0f172a;
+  border-color: #475569;
+  color: #f8fafc;
+}
+
+html.gm-dark-mode .modal-body .form-control::placeholder {
+  color: #94a3b8;
+}
+
+html.gm-dark-mode .modal-body .form-control:focus,
+html.gm-dark-mode .modal-body .form-select:focus {
+  background-color: #0f172a;
+  border-color: #3b82f6;
+  color: #ffffff;
+  box-shadow: 0 0 0 0.2rem rgba(59, 130, 246, 0.25);
+}
+
+html.gm-dark-mode .btn-close {
+  filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+/* Penyesuaian Khusus Modal Kamus Istilah saat Dark Mode */
+html.gm-dark-mode #modalKamusIstilah .list-group,
+html.gm-dark-mode #modalKamusIstilah .list-group-item {
+  --bs-list-group-bg: transparent;
+  --bs-list-group-color: #e2e8f0;
+  --bs-list-group-border-color: rgba(148, 163, 184, 0.22);
+  background-color: transparent !important;
+  color: #e2e8f0 !important;
+  border-color: rgba(148, 163, 184, 0.22) !important;
+}
+
+html.gm-dark-mode #modalKamusIstilah .text-dark {
+  color: #f8fafc !important;
+}
+
+html.gm-dark-mode #modalKamusIstilah .text-secondary {
+  color: #cbd5e1 !important;
+}
+
+html.gm-dark-mode #modalKamusIstilah .text-primary {
+  color: #60a5fa !important;
+}
+
+html.gm-dark-mode #modalKamusIstilah .text-success {
+  color: #4ade80 !important;
+}
+
+html.gm-dark-mode #modalKamusIstilah .text-warning-emphasis {
+  color: #fbbf24 !important;
+}
+
+html.gm-dark-mode #modalKamusIstilah .text-info-emphasis {
+  color: #38bdf8 !important;
+}
+
+html.gm-dark-mode #modalKamusIstilah .text-danger {
+  color: #f87171 !important;
+}
+
+/* Penyesuaian Tabel Modern saat Dark Mode */
+html.gm-dark-mode .gm-modern-table thead th {
+  background-color: #273549;
+  color: #e2e8f0;
+}
+
+html.gm-dark-mode .gm-modern-table tbody td {
+  color: #e2e8f0;
+}
+
+html.gm-dark-mode .gm-row-ungu td {
+  background-color: rgba(180, 126, 222, 0.16);
+}
+
+html.gm-dark-mode .gm-row-lavender td {
+  background-color: rgba(157, 144, 236, 0.16);
+}
+
+html.gm-dark-mode .gm-row-biru td {
+  background-color: rgba(126, 166, 246, 0.16);
+}
+
+html.gm-dark-mode .gm-row-langit td {
+  background-color: rgba(99, 181, 246, 0.16);
+}
+
+html.gm-dark-mode .gm-row-cyan td {
+  background-color: rgba(41, 182, 246, 0.16);
+}
+
+html.gm-dark-mode .gm-table-highlight {
+  color: #4ade80;
+}
+
+html.gm-dark-mode .gm-chevron-slice {
+  stroke: #1e293b;
+}
+
+html.gm-dark-mode .card .stat-value,
+html.gm-dark-mode .card .stat-value.text-dark,
+html.gm-dark-mode .card .text-dark {
+  --bs-text-opacity: 1 !important;
+  color: #f8fafc !important;
+}
+
+html.gm-dark-mode .card .stat-value span {
+  color: #cbd5e1 !important;
+}
+
+/* Notifikasi Toast Sementara (Auto-dismiss 1.5s) */
+.gm-toast-container {
+  position: fixed;
+  top: 76px;
+  right: 20px;
+  z-index: 1090;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: min(380px, calc(100vw - 32px));
+  pointer-events: none;
+}
+
+.gm-auto-toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background-color: #ecfdf5;
+  color: #065f46;
+  border: 1px solid #a7f3d0;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.14);
+  font-size: 0.9rem;
+  font-weight: 500;
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
+}
+
+.gm-auto-toast.is-hiding {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+
+.gm-auto-toast--warning {
+  background-color: #fffbeb;
+  color: #92400e;
+  border-color: #fde68a;
+}
+
+.gm-auto-toast--danger {
+  background-color: #fef2f2;
+  color: #991b1b;
+  border-color: #fecaca;
+}
+
+.gm-auto-toast-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background-color: rgba(16, 185, 129, 0.16);
+  color: #059669;
+  font-size: 0.85rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.gm-auto-toast--warning .gm-auto-toast-icon {
+  background-color: rgba(245, 158, 11, 0.18);
+  color: #d97706;
+}
+
+.gm-auto-toast--danger .gm-auto-toast-icon {
+  background-color: rgba(239, 68, 68, 0.16);
+  color: #dc2626;
+}
+
+html.gm-dark-mode .gm-auto-toast {
+  background-color: #064e3b;
+  color: #d1fae5;
+  border-color: #047857;
+  box-shadow: 0 12px 28px rgba(2, 6, 23, 0.55);
+}
+
+html.gm-dark-mode .gm-auto-toast--warning {
+  background-color: #451a03;
+  color: #fef3c7;
+  border-color: #92400e;
+}
+
+html.gm-dark-mode .gm-auto-toast--danger {
+  background-color: #450a0a;
+  color: #fee2e2;
+  border-color: #991b1b;
+}
+
+html.gm-dark-mode .gm-auto-toast-icon {
+  background-color: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+}

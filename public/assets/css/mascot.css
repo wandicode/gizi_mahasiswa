@@ -1,0 +1,284 @@
+.gm-mascot-box {
+  margin-top: auto;
+  padding: 16px 10px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.gm-mascot-bubble {
+  position: relative;
+  background-color: #ffffff;
+  color: #0f172a;
+  font-size: 0.74rem;
+  font-weight: 600;
+  line-height: 1.35;
+  padding: 7px 10px;
+  border-radius: 12px;
+  max-width: 195px;
+  text-align: center;
+  margin-bottom: 8px;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.25);
+  opacity: 0;
+  transform: translateY(6px) scale(0.95);
+  pointer-events: none;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+.gm-mascot-bubble::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 6px 6px 0 6px;
+  border-style: solid;
+  border-color: #ffffff transparent transparent transparent;
+}
+
+.gm-mascot-box.show-bubble .gm-mascot-bubble {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.gm-mascot-btn {
+  position: relative;
+  width: 104px;
+  height: 104px;
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  outline: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.gm-mascot-svg {
+  width: 96px;
+  height: 96px;
+  overflow: visible;
+  transform-origin: center bottom;
+  animation: gmMascotIdle 2.8s ease-in-out infinite;
+  transition: transform 0.2s ease;
+}
+
+.gm-mascot-btn:hover .gm-mascot-svg {
+  transform: scale(1.06);
+}
+
+.gm-mascot-shadow {
+  width: 58px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.28);
+  margin-top: -4px;
+  transition:
+    transform 0.25s ease,
+    opacity 0.25s ease;
+}
+
+/* Gerakan diam (idle) */
+@keyframes gmMascotIdle {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(1deg);
+  }
+}
+
+/* Ekspresi / Aksi 1: Melompat gembira */
+.gm-mascot-svg.act-jump {
+  animation: gmActJump 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes gmActJump {
+  0% {
+    transform: translateY(0) scale(1, 1);
+  }
+  20% {
+    transform: translateY(4px) scale(1.12, 0.88);
+  }
+  55% {
+    transform: translateY(-22px) scale(0.95, 1.06) rotate(-4deg);
+  }
+  80% {
+    transform: translateY(2px) scale(1.05, 0.95) rotate(3deg);
+  }
+  100% {
+    transform: translateY(0) scale(1, 1) rotate(0deg);
+  }
+}
+
+/* Ekspresi / Aksi 2: Kaget / terkejut */
+.gm-mascot-svg.act-shock {
+  animation: gmActShock 0.55s ease-in-out;
+}
+
+@keyframes gmActShock {
+  0%,
+  100% {
+    transform: translateX(0) rotate(0deg);
+  }
+  20% {
+    transform: translateX(-6px) rotate(-6deg);
+  }
+  40% {
+    transform: translateX(6px) rotate(6deg);
+  }
+  60% {
+    transform: translateX(-4px) rotate(-4deg);
+  }
+  80% {
+    transform: translateX(4px) rotate(3deg);
+  }
+}
+
+/* Ekspresi / Aksi 3: Goyang santai / joget kecil */
+.gm-mascot-svg.act-wiggle {
+  animation: gmActWiggle 0.7s ease-in-out;
+}
+
+@keyframes gmActWiggle {
+  0%,
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+  25% {
+    transform: rotate(-10deg) scale(1.05);
+  }
+  50% {
+    transform: rotate(10deg) scale(1.08);
+  }
+  75% {
+    transform: rotate(-6deg) scale(1.03);
+  }
+}
+
+/* Variasi wajah saat aksi aktif */
+.gm-mouth-happy,
+.gm-mouth-shock,
+.gm-eye-happy,
+.gm-eye-shock {
+  display: none;
+}
+
+.gm-mascot-svg.state-happy .gm-mouth-normal,
+.gm-mascot-svg.state-happy .gm-eye-normal {
+  display: none;
+}
+.gm-mascot-svg.state-happy .gm-mouth-happy,
+.gm-mascot-svg.state-happy .gm-eye-happy {
+  display: block;
+}
+
+.gm-mascot-svg.state-shock .gm-mouth-normal,
+.gm-mascot-svg.state-shock .gm-eye-normal {
+  display: none;
+}
+.gm-mascot-svg.state-shock .gm-mouth-shock,
+.gm-mascot-svg.state-shock .gm-eye-shock {
+  display: block;
+}
+
+/*__________________________________________________________________________________
+/* Mode maskot di tengah lubang donut chart */
+.gm-mascot-box.is-in-chart {
+  position: absolute;
+  inset: 0;
+  margin-top: 0;
+  padding: 0;
+  justify-content: center;
+  align-items: center;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.gm-mascot-box.is-in-chart .gm-mascot-btn {
+  width: 66px;
+  height: 66px;
+  pointer-events: auto;
+}
+
+.gm-mascot-box.is-in-chart .gm-mascot-svg {
+  width: 62px;
+  height: 62px;
+  animation: gmMascotChartIdle 2.8s ease-in-out infinite;
+}
+
+.gm-mascot-box.is-in-chart .gm-mascot-shadow {
+  width: 34px;
+  height: 6px;
+  margin-top: -2px;
+  opacity: 0.7;
+}
+
+.gm-mascot-box.is-in-chart .gm-mascot-bubble {
+  position: absolute;
+  bottom: calc(50% + 36px);
+  left: 50%;
+  transform: translateX(-50%) translateY(6px) scale(0.95);
+  margin-bottom: 0;
+  max-width: 170px;
+  font-size: 0.7rem;
+  padding: 5px 8px;
+  z-index: 6;
+}
+
+.gm-mascot-box.is-in-chart.show-bubble .gm-mascot-bubble {
+  transform: translateX(-50%) translateY(0) scale(1);
+}
+
+@keyframes gmMascotChartIdle {
+  0%,
+  100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-2px) scale(1.02);
+  }
+}
+
+@keyframes gmChartActJump {
+  0% {
+    transform: translateY(0) scale(1, 1);
+  }
+  25% {
+    transform: translateY(2px) scale(1.1, 0.9);
+  }
+  60% {
+    transform: translateY(-10px) scale(0.96, 1.05) rotate(-3deg);
+  }
+  100% {
+    transform: translateY(0) scale(1, 1) rotate(0deg);
+  }
+}
+
+.gm-mascot-box.is-in-chart .gm-mascot-svg.act-jump {
+  animation: gmChartActJump 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@media (max-width: 576px) {
+  .gm-mascot-box.is-in-chart .gm-mascot-btn {
+    width: 54px;
+    height: 54px;
+  }
+
+  .gm-mascot-box.is-in-chart .gm-mascot-svg {
+    width: 50px;
+    height: 50px;
+  }
+
+  .gm-mascot-box.is-in-chart .gm-mascot-shadow {
+    width: 26px;
+    height: 5px;
+  }
+}
