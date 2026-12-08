@@ -1,8 +1,10 @@
 <?php
 /** @var string $mascotId */
 /** @var string $mascotAria */
+/** @var string $mascotBubble */
 $suffix = esc($mascotId ?? 'default');
 $aria   = esc($mascotAria ?? 'Sentuh karakter maskot GiziMahasiswa');
+$bubble = esc($mascotBubble ?? 'Halo! Sentuh aku ya');
 ?>
 
 <!--PARTIAL MASKOT DI TENGAH DIAGRAM (mascot_chart.php) -->
@@ -10,7 +12,7 @@ $aria   = esc($mascotAria ?? 'Sentuh karakter maskot GiziMahasiswa');
 <div class="gm-mascot-box is-in-chart"
      id="gmMascotBox_<?= $suffix ?>"
      data-mascot-instance="true">
-    <div class="gm-mascot-bubble" id="gmMascotBubble_<?= $suffix ?>">Halo! Sentuh aku ya</div>
+    <div class="gm-mascot-bubble" id="gmMascotBubble_<?= $suffix ?>"><?= $bubble ?></div>
 
     <button type="button"
             class="gm-mascot-btn"

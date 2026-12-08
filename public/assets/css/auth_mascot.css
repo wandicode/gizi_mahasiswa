@@ -1,0 +1,92 @@
+/* =========================================================
+   MASKOT DI HALAMAN LOGIN & REGISTER
+   ========================================================= */
+.gm-auth-mascot-wrap {
+  margin-bottom: 6px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.gm-auth-mascot-wrap .gm-mascot-box,
+.gm-auth-mascot-wrap .gm-mascot-box.is-in-chart {
+  position: relative !important;
+  inset: auto !important;
+  width: 250px;
+  height: 158px;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  pointer-events: auto !important;
+  z-index: 2;
+}
+
+/* Bubble dikunci posisinya di atas maskot dengan tinggi tetap */
+.gm-auth-mascot-wrap .gm-mascot-bubble,
+.gm-auth-mascot-wrap .gm-mascot-box.is-in-chart .gm-mascot-bubble {
+  position: absolute !important;
+  top: 0 !important;
+  bottom: auto !important;
+  left: 50% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: max-content;
+  max-width: 245px;
+  min-height: 34px;
+  max-height: 44px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transform: translateX(-50%) translateY(0) scale(1) !important;
+  pointer-events: none;
+  margin-bottom: 0 !important;
+  font-size: 0.72rem;
+  line-height: 1.25;
+  padding: 6px 12px;
+  z-index: 6;
+}
+
+.gm-auth-mascot-wrap .gm-mascot-box.show-bubble .gm-mascot-bubble,
+.gm-auth-mascot-wrap .gm-mascot-box.is-in-chart.show-bubble .gm-mascot-bubble {
+  opacity: 1 !important;
+  transform: translateX(-50%) translateY(-2px) scale(1.02) !important;
+}
+
+.gm-auth-mascot-wrap .gm-mascot-btn,
+.gm-auth-mascot-wrap .gm-mascot-box.is-in-chart .gm-mascot-btn {
+  width: 112px !important;
+  height: 112px !important;
+}
+
+.gm-auth-mascot-wrap .gm-mascot-svg,
+.gm-auth-mascot-wrap .gm-mascot-box.is-in-chart .gm-mascot-svg {
+  width: 108px !important;
+  height: 108px !important;
+  animation: gmMascotIdle 2.8s ease-in-out infinite !important;
+}
+
+.gm-auth-mascot-wrap .gm-mascot-svg.act-jump,
+.gm-auth-mascot-wrap .gm-mascot-box.is-in-chart .gm-mascot-svg.act-jump {
+  animation: gmActJump 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+
+.gm-auth-mascot-wrap .gm-mascot-svg.act-shock,
+.gm-auth-mascot-wrap .gm-mascot-box.is-in-chart .gm-mascot-svg.act-shock {
+  animation: gmActShock 0.55s ease-in-out !important;
+}
+
+.gm-auth-mascot-wrap .gm-mascot-svg.act-wiggle,
+.gm-auth-mascot-wrap .gm-mascot-box.is-in-chart .gm-mascot-svg.act-wiggle {
+  animation: gmActWiggle 0.7s ease-in-out !important;
+}
+
+.gm-auth-mascot-wrap .gm-mascot-shadow,
+.gm-auth-mascot-wrap .gm-mascot-box.is-in-chart .gm-mascot-shadow {
+  width: 58px !important;
+  height: 9px !important;
+  margin-top: -2px !important;
+  opacity: 0.25 !important;
+}

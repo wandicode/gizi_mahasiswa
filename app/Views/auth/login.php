@@ -5,74 +5,106 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= esc($title ?? 'Masuk - GiziMahasiswa') ?></title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <style>
-        body {
-            background-color: #f4f7f6;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-        }
-        .card {
-            border: none;
-            border-radius: 16px;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
-        }
-    </style>
+    <link rel="stylesheet" href="<?= base_url('assets/css/mascot.css') ?>">
+    <link rel="stylesheet" href="<?= base_url('assets/css/auth_blob.css') ?>">
+    <link rel="stylesheet" href="<?= base_url('assets/css/auth_mascot.css') ?>">
 </head>
-<body>
-<div class="container py-4">
-    <div class="row justify-content-center">
-        <div class="col-md-5 col-lg-4">
-            <div class="card p-4">
-                <div class="text-center mb-4">
-                    <h4 class="fw-bold text-success mb-1">🥗 GiziMahasiswa</h4>
-                    <p class="text-muted small mb-0">Masuk menggunakan <strong>Nama</strong> dan <strong>NIM</strong></p>
+<body class="gm-auth-body">
+    <div class="gm-auth-bg" aria-hidden="true">
+        <span class="gm-bg-orb gm-bg-orb--top"></span>
+        <span class="gm-bg-orb gm-bg-orb--bottom"></span>
+    </div>
+
+    <main class="gm-auth-container">
+        <section class="gm-blob-stage" aria-label="Form Masuk GiziMahasiswa">
+            <div class="gm-blob-layer gm-blob-layer--back" aria-hidden="true"></div>
+            <div class="gm-blob-layer gm-blob-layer--glass" aria-hidden="true"></div>
+
+            <div class="gm-auth-content">
+                <div class="gm-auth-mascot-wrap">
+                    <?= view('dashboard/partials/mascot_chart', [
+                        'mascotId'     => 'auth_login',
+                        'mascotAria'   => 'Maskot GiziMahasiswa',
+                        'mascotBubble' => 'Selamat datang! Isi Nama & NIM dulu ya 👋',
+                    ]) ?>
                 </div>
 
+                <h1 class="gm-auth-heading">Masuk</h1>
+                <p class="gm-auth-brand">GiziMahasiswa</p>
+                <p class="gm-auth-desc">Masuk menggunakan <strong>Nama</strong> dan <strong>NIM</strong></p>
+
                 <?php if (!empty($error)): ?>
-                    <div class="alert alert-danger small rounded-3">
+                    <div class="gm-auth-alert gm-auth-alert--danger" role="alert">
                         <?= esc($error) ?>
                     </div>
                 <?php endif; ?>
 
                 <?php if (!empty($pesan)): ?>
-                    <div class="alert alert-success small rounded-3">
+                    <div class="gm-auth-alert gm-auth-alert--success" role="alert">
                         <?= esc($pesan) ?>
                     </div>
                 <?php endif; ?>
 
-                <form method="post" action="<?= base_url('auth/login') ?>">
+                <form method="post" action="<?= base_url('auth/login') ?>" class="gm-auth-form">
                     <?= csrf_field() ?>
 
-                    <div class="mb-3">
-                        <label for="nama" class="form-label fw-semibold small">Nama</label>
-                        <input type="text" id="nama" name="nama" class="form-control" placeholder="Masukkan nama lengkap" required autofocus>
+                    <div class="gm-field-row">
+                        <label for="nama" class="gm-icon-badge" aria-label="Nama">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="8" r="4"></circle>
+                                <path d="M5 20c0-3.2 3.1-5.5 7-5.5s7 2.3 7 5.5"></path>
+                            </svg>
+                        </label>
+                        <div class="gm-pill-wrap">
+                            <input
+                                type="text"
+                                id="nama"
+                                name="nama"
+                                class="gm-pill-input"
+                                placeholder="Masukkan nama lengkap"
+                                value="<?= old('nama') ?>"
+                                required
+                                autofocus
+                            >
+                        </div>
                     </div>
 
-                    <div class="mb-4">
-                        <label for="nim" class="form-label fw-semibold small">NIM</label>
-                        <input type="text" id="nim" name="nim" class="form-control" placeholder="Masukkan NIM" required>
+                    <div class="gm-field-row">
+                        <label for="nim" class="gm-icon-badge" aria-label="NIM">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                                <circle cx="8.5" cy="12" r="2"></circle>
+                                <path d="M13 10h5"></path>
+                                <path d="M13 14h4"></path>
+                            </svg>
+                        </label>
+                        <div class="gm-pill-wrap">
+                            <input
+                                type="text"
+                                id="nim"
+                                name="nim"
+                                class="gm-pill-input"
+                                placeholder="Masukkan NIM"
+                                value="<?= old('nim') ?>"
+                                required
+                            >
+                        </div>
                     </div>
 
-                    <button type="submit" class="btn btn-success w-100 rounded-pill fw-semibold py-2">
+                    <button type="submit" class="gm-submit-pill">
                         Masuk
                     </button>
                 </form>
 
-                </form>
-
-<!-- BUAT AKUN BARU -->
-
-                <div class="text-center mt-3 small text-muted">
+                <p class="gm-auth-footer">
                     Belum punya akun?
-                    <a href="<?= base_url('auth/register') ?>" class="text-success fw-semibold text-decoration-none">
-                        Buat Akun
-                    </a>
-                </div>
+                    <a href="<?= base_url('auth/register') ?>" class="gm-auth-link">Buat Akun</a>
+                </p>
             </div>
-            </div>
-        </div>
-    </div>
-</div>
+        </section>
+    </main>
+
+    <!-- Aksi maskot -->
+    <script src="<?= base_url('assets/js/mascot.js') ?>"></script>
 </body>
 </html>

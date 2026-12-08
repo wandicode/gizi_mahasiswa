@@ -1,6 +1,6 @@
-// >>> MULAI MASCOT.JS <<<
+// MULAI MASCOT.JS
 document.addEventListener("DOMContentLoaded", function () {
-  const reactions = [
+  const defaultReactions = [
     {
       anim: "act-jump",
       state: "state-happy",
@@ -23,6 +23,62 @@ document.addEventListener("DOMContentLoaded", function () {
     },
   ];
 
+  const loginReactions = [
+    {
+      anim: "act-jump",
+      state: "state-happy",
+      pesan: "Halo Bos!, isi Nama & NIM dulu ya ",
+    },
+    {
+      anim: "act-shock",
+      state: "state-happy",
+      pesan: "kamu Habis makan apa ? ",
+    },
+    {
+      anim: "act-shock",
+      state: "state-shock",
+      pesan: "eh, siapa ya ?",
+    },
+    {
+      anim: "act-jump",
+      state: "state-happy",
+      pesan: "Ayo masuk !",
+    },
+  ];
+
+  const registerReactions = [
+    {
+      anim: "act-jump",
+      state: "state-happy",
+      pesan: "Yuk daftar dulu bosku..!",
+    },
+    {
+      anim: "act-shock",
+      state: "state-happy",
+      pesan: "Namamu siapa, NIm mu berapa..?",
+    },
+    {
+      anim: "act-shock",
+      state: "state-shock",
+      pesan: "Orang baru ya?",
+    },
+    {
+      anim: "act-jump",
+      state: "state-happy",
+      pesan: "Selamat bergabung di GiziMahasiswa!",
+    },
+  ];
+
+  function getReactionsForBox(box) {
+    if (box.id === "gmMascotBox_auth_login") {
+      return loginReactions;
+    }
+    if (box.id === "gmMascotBox_auth_register") {
+      return registerReactions;
+    }
+    return defaultReactions;
+  }
+
   function initMascotBox(box) {
     const btn = box.querySelector(".gm-mascot-btn");
     const svg = box.querySelector(".gm-mascot-svg");
@@ -30,6 +86,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (!btn || !svg || !bubble) return;
 
+    const reactions = getReactionsForBox(box);
     let lastIndex = -1;
     let hideTimer = null;
 
@@ -80,4 +137,4 @@ document.addEventListener("DOMContentLoaded", function () {
 
   document.querySelectorAll(".gm-mascot-box").forEach(initMascotBox);
 });
-// <<< AKHIR MASCOT.JS <<<
+// AKHIR MASCOT.JS
