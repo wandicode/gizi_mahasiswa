@@ -44,20 +44,22 @@
                     </div>
                 </div>
 
-
-<!-- NOTIFIKASI -->
+                <!-- NOTIFIKASI -->
                 <?= view('dashboard/partials/toast_notifikasi', ['pesan' => $pesan ?? null]) ?>
-<!-- !!!!!!!!!!!!!!!!!NOTIFIIKASI END -->
+                <!-- !!!!!!!!!!!!!!!!!NOTIFIIKASI END -->
 
-<!-- TOMBOL SIMPAN DAN HITUNG -->
-                <div class="d-flex justify-content-between align-items-center mt-4 pt-3 border-top">
-                    <div>
+                <!-- TOMBOL SIMPAN DAN HITUNG -->
+                <div class="profil-footer-aksi d-flex flex-column flex-sm-row justify-content-between align-items-stretch align-items-sm-center gap-3 mt-4 pt-3 border-top">
+                    <div class="profil-hasil-singkat">
                         <span class="text-muted small d-block">Hasil Saat Ini:</span>
-                        <strong>BMR: <?= number_format((float) ($user['bmr'] ?? 0), 0, ',', '.') ?> Kkal</strong> &bull;
-                        <strong class="text-success">TDEE: <?= number_format((float) ($user['tdee'] ?? 0), 0, ',', '.') ?> Kkal</strong>
+                        <span class="small fw-bold">BMR: <?= number_format((float) ($user['bmr'] ?? 0), 0, ',', '.') ?> Kkal</span>
+                        <span class="text-muted mx-1">&bull;</span>
+                        <span class="small fw-bold text-success">TDEE: <?= number_format((float) ($user['tdee'] ?? 0), 0, ',', '.') ?> Kkal</span>
                     </div>
-                    <a href="<?= base_url('/') ?>" class="btn btn-light px-4 rounded-pill">Kembali</a>
-                    <button type="submit" class="btn btn-success px-4 rounded-pill">Simpan &amp; Hitung</button>
+                    <div class="d-flex align-items-center justify-content-end gap-2">
+                        <a href="<?= base_url('/') ?>" class="btn btn-light btn-sm px-3 py-2 rounded-pill text-nowrap">Kembali</a>
+                        <button type="submit" class="btn btn-success btn-sm px-3 py-2 rounded-pill text-nowrap">Simpan &amp; Hitung</button>
+                    </div>
                 </div>
             </form>
         </div>

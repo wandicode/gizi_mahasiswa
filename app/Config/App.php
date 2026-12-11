@@ -16,7 +16,7 @@ class App extends BaseConfig
      *
      * E.g., http://example.com/
      */
-    // http://10.40.211.70:8080/
+    // http://30.40.346.60:8080/
     // http://localhost:8080/
     public string $baseURL = 'http://localhost:8080/';
 

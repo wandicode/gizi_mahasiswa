@@ -98,13 +98,6 @@ if ($adaDataRiwayat) {
 }
 ?>
 
-<?php if (!empty($pesan)): ?>
-    <div class="alert alert-success alert-dismissible fade show" role="alert">
-        <?= esc($pesan) ?>
-        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Tutup"></button>
-    </div>
-<?php endif; ?>
-
 <!-- NOTIFIKASI -->
 <?= view('dashboard/partials/toast_notifikasi', ['pesan' => $pesan ?? null]) ?>
 <!-- !!!!!!!!!!!!!!!!!NOTIFIIKASI END -->
