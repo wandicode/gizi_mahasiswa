@@ -1,0 +1,179 @@
+/* ===== Riwayat Harian: bulan dan tanggal ===== */
+.gm-bulan {
+  margin-bottom: 0.75rem;
+}
+
+.gm-bulan-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 320px;
+  max-width: 100%;
+  padding: 0.6rem 1rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #3a4256;
+  background: #f1f4f8;
+  border: 1px solid #dde3ec;
+  border-radius: 12px;
+}
+
+.gm-bulan-btn:hover {
+  background: #e8edf4;
+}
+
+.gm-bulan-btn .gm-chev {
+  transition: transform 0.18s ease;
+}
+
+.gm-bulan-btn[aria-expanded="true"] {
+  background: #e8f5ee;
+  border-color: #b7dfc7;
+  color: #146c43;
+}
+
+.gm-bulan-btn[aria-expanded="true"] .gm-chev {
+  transform: rotate(180deg);
+}
+
+.gm-bulan-panel {
+  margin-top: 0.6rem;
+  padding: 0.9rem 1rem;
+  background: #ffffff;
+  border: 1px solid #e3e8ef;
+  border-radius: 14px;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.gm-kalender {
+  display: grid;
+  grid-template-columns: repeat(7, 42px);
+  gap: 0.4rem;
+  max-width: 100%;
+}
+
+.gm-tgl-btn {
+  width: 42px;
+  height: 42px;
+  font-weight: 600;
+  color: #3a4256;
+  background: #ffffff;
+  border: 1px solid #d9dfe8;
+  border-radius: 10px;
+}
+
+.gm-tgl-btn:hover {
+  border-color: #198754;
+  background: #f1faf5;
+}
+
+.gm-tgl-btn[aria-expanded="true"] {
+  color: #ffffff;
+  background: #198754;
+  border-color: #198754;
+}
+
+.gm-hari-panel {
+  margin-top: 1rem;
+  padding-top: 0.9rem;
+  border-top: 1px dashed #cfd6df;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.gm-hari-judul {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.gm-table-hari {
+  min-width: 640px;
+}
+
+.gm-hari-total {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.gm-hari-total span {
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.3rem 0.7rem;
+  background: #f1f4f8;
+  border-radius: 999px;
+}
+
+/* ===== Responsif Handphone ===== */
+@media (max-width: 576px) {
+  .gm-bulan-btn {
+    width: 100%;
+  }
+
+  .gm-bulan-panel {
+    padding: 0.75rem;
+  }
+
+  .gm-kalender {
+    grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));
+    gap: 0.35rem;
+  }
+
+  .gm-tgl-btn {
+    width: 100%;
+    height: 38px;
+    font-size: 0.88rem;
+  }
+
+  .gm-table-hari {
+    min-width: 520px;
+  }
+
+  .gm-hari-total {
+    gap: 0.4rem;
+  }
+
+  .gm-hari-total span {
+    font-size: 0.78rem;
+    padding: 0.25rem 0.6rem;
+  }
+
+  .gm-hari-total .ms-auto {
+    margin-left: 0 !important;
+    width: 100%;
+    text-align: center;
+  }
+}
+
+/* ===== Mode gelap ===== */
+html.gm-dark-mode .gm-bulan-panel {
+  background: #1e293b;
+  border-color: #334155;
+  color: #e2e8f0;
+}
+
+html.gm-dark-mode .gm-tgl-btn {
+  background: #1e293b;
+  border-color: #475569;
+  color: #e2e8f0;
+}
+
+html.gm-dark-mode .gm-tgl-btn:hover {
+  background: #243b35;
+}
+
+html.gm-dark-mode .gm-bulan-btn {
+  background: #243049;
+  border-color: #334155;
+  color: #e2e8f0;
+}
+
+html.gm-dark-mode .gm-hari-total span {
+  background: #243049;
+  color: #9fb0c8;
+}

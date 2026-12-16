@@ -1,0 +1,98 @@
+/* Notifikasi Toast Sementara (Auto-dismiss 1.5s) */
+.gm-toast-container {
+  position: fixed;
+  top: 76px;
+  right: 20px;
+  z-index: 1090;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: min(380px, calc(100vw - 32px));
+  pointer-events: none;
+}
+
+.gm-auto-toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background-color: #ecfdf5;
+  color: #065f46;
+  border: 1px solid #a7f3d0;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.14);
+  font-size: 0.9rem;
+  font-weight: 500;
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
+}
+
+.gm-auto-toast.is-hiding {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+
+.gm-auto-toast--warning {
+  background-color: #fffbeb;
+  color: #92400e;
+  border-color: #fde68a;
+}
+
+.gm-auto-toast--danger {
+  background-color: #fef2f2;
+  color: #991b1b;
+  border-color: #fecaca;
+}
+
+.gm-auto-toast-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background-color: rgba(16, 185, 129, 0.16);
+  color: #059669;
+  font-size: 0.85rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.gm-auto-toast--warning .gm-auto-toast-icon {
+  background-color: rgba(245, 158, 11, 0.18);
+  color: #d97706;
+}
+
+.gm-auto-toast--danger .gm-auto-toast-icon {
+  background-color: rgba(239, 68, 68, 0.16);
+  color: #dc2626;
+}
+
+/* Mode Gelap Toast */
+html.gm-dark-mode .gm-auto-toast {
+  background-color: #064e3b;
+  color: #d1fae5;
+  border-color: #047857;
+  box-shadow: 0 12px 28px rgba(2, 6, 23, 0.55);
+}
+
+html.gm-dark-mode .gm-auto-toast--warning {
+  background-color: #451a03;
+  color: #fef3c7;
+  border-color: #92400e;
+}
+
+html.gm-dark-mode .gm-auto-toast--danger {
+  background-color: #450a0a;
+  color: #fee2e2;
+  border-color: #991b1b;
+}
+
+html.gm-dark-mode .gm-auto-toast-icon {
+  background-color: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+}

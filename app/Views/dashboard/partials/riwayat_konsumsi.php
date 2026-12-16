@@ -18,7 +18,7 @@ $rowThemes = [
 ];
 ?>
 
-<link rel="stylesheet" href="<?= base_url('assets/css/riwayat_tabel.css') ?>">
+<link rel="stylesheet" href="<?= base_url('assets/css/riwayat_tabel.css') ?>?v=1.2">
 
 <div class="card gm-card-pad-lg">
     <div class="d-flex justify-content-between align-items-center mb-4">

@@ -21,14 +21,19 @@ class UpdateMakanan extends BaseController
             return redirect()->to(base_url('makanan'));
         }
 
-        $userId = (int) session()->get('user_id');
+        $userId       = (int) session()->get('user_id');
+        $isDefault    = MakananDefaultGuard::isDefault((string) $item['nama_makanan']);
+        $itemUserId   = (int) ($item['user_id'] ?? 0);
 
-        if (MakananDefaultGuard::isDefault((string) $item['nama_makanan']) || (int) ($item['user_id'] ?? 0) !== $userId) {
-            session()->setFlashdata('pesan', 'Makanan bawaan atau milik akun lain tidak dapat diubah.');
+        // Makanan custom hanya boleh diubah oleh pemiliknya; makanan bawaan bersifat edit-only
+        if (!$isDefault && $itemUserId !== $userId) {
+            session()->setFlashdata('pesan', 'Makanan milik akun lain tidak dapat diubah.');
             return redirect()->to(base_url('makanan'));
         }
 
-        $namaMakanan = trim((string) $this->request->getPost('nama_makanan'));
+        $namaInput   = trim((string) $this->request->getPost('nama_makanan'));
+        $namaMakanan = $isDefault ? (string) $item['nama_makanan'] : $namaInput;
+        $kelompok    = trim((string) $this->request->getPost('kelompok'));
         $satuan      = trim((string) $this->request->getPost('satuan'));
         $beratGram   = trim((string) $this->request->getPost('berat_gram'));
         $kaloriInput = $this->request->getPost('kalori');
@@ -37,6 +42,18 @@ class UpdateMakanan extends BaseController
         $lemak       = max(0.0, (float) $this->request->getPost('lemak_g'));
 
         $allowedSatuan = ['bungkus', 'potong', 'butir', 'gelas', 'sendok', 'buah'];
+
+        if ($isDefault) {
+            $forcedKelompok = MakananDefaultGuard::defaultKelompok((string) $item['nama_makanan']);
+            if ($forcedKelompok !== null) {
+                $kelompok = $forcedKelompok;
+            }
+        }
+
+        if (!array_key_exists($kelompok, MakananModel::KELOMPOK)) {
+            session()->setFlashdata('pesan', 'Pilih kategori jenis makanan terlebih dahulu.');
+            return redirect()->to(base_url('makanan'));
+        }
 
         if ($namaMakanan === '' || !in_array($satuan, $allowedSatuan, true)) {
             session()->setFlashdata('pesan', 'Lengkapi nama makanan dan pilih kategori porsi yang valid.');
@@ -61,6 +78,7 @@ class UpdateMakanan extends BaseController
 
         $makananModel->update((int) $id, [
             'nama_makanan' => $namaMakanan,
+            'kelompok'     => $kelompok,
             'porsi_label'  => $porsiLabel,
             'kalori'       => round($kalori, 1),
             'karbo_g'      => round($karbo, 2),
@@ -69,6 +87,6 @@ class UpdateMakanan extends BaseController
         ]);
 
         session()->setFlashdata('pesan', "Makanan \"{$namaMakanan}\" berhasil diperbarui.");
-        return redirect()->to(base_url('makanan'));
+        return redirect()->to(base_url('makanan') . '#kelompok-' . $kelompok);
     }
 }

@@ -1,5 +1,5 @@
 <?php
-// ini menghahapus makanan non default ----------------------------------------------
+
 namespace App\Controllers\Makanan;
 
 use App\Controllers\BaseController;
@@ -21,10 +21,8 @@ class HapusMakanan extends BaseController
             return redirect()->to(base_url('makanan'));
         }
 
-        $userId = (int) session()->get('user_id');
-
-        if (MakananDefaultGuard::isDefault((string) $item['nama_makanan']) || (int) ($item['user_id'] ?? 0) !== $userId) {
-            session()->setFlashdata('pesan', 'Makanan bawaan atau milik akun lain tidak dapat dihapus.');
+        if (MakananDefaultGuard::isDefault((string) $item['nama_makanan'])) {
+            session()->setFlashdata('pesan', 'Makanan default hanya bisa diedit dan tidak dapat dihapus.');
             return redirect()->to(base_url('makanan'));
         }
 

@@ -31,6 +31,9 @@ $routes->get('riwayat-harian/hapus/(:any)', 'RiwayatHarian::hapus/$1');
 // untuk menambahkan makanan baru
 $routes->post('makanan/tambah', 'Makanan\TambahMakanan::index');
 
+// untuk menambahkan satu makanan langsung ke catatan hari ini (tombol Tambahkan)
+$routes->post('makanan/tambah-log/(:num)', 'Makanan\TambahLog::index/$1');
+
 // untuk mengupdate dan menghapus makanan buatan user (dipisah ke folder app/Controllers/Makanan)
 $routes->post('makanan/update/(:num)', 'Makanan\UpdateMakanan::index/$1');
 $routes->post('makanan/hapus/(:num)', 'Makanan\HapusMakanan::index/$1');

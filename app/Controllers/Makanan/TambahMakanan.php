@@ -14,6 +14,7 @@ class TambahMakanan extends BaseController
         }
 
         $namaMakanan = trim((string) $this->request->getPost('nama_makanan'));
+        $kelompok    = trim((string) $this->request->getPost('kelompok'));
         $satuan      = trim((string) $this->request->getPost('satuan'));
         $beratGram   = trim((string) $this->request->getPost('berat_gram'));
         $kaloriInput = $this->request->getPost('kalori');
@@ -22,6 +23,11 @@ class TambahMakanan extends BaseController
         $lemak       = max(0.0, (float) $this->request->getPost('lemak_g'));
 
         $allowedSatuan = ['bungkus', 'potong', 'butir', 'gelas', 'sendok', 'buah'];
+
+        if (!array_key_exists($kelompok, MakananModel::KELOMPOK)) {
+            session()->setFlashdata('pesan', 'Pilih kategori jenis makanan terlebih dahulu.');
+            return redirect()->to(base_url('makanan'));
+        }
 
         if ($namaMakanan === '' || !in_array($satuan, $allowedSatuan, true)) {
             session()->setFlashdata('pesan', 'Lengkapi nama makanan dan pilih kategori porsi yang valid.');
@@ -50,6 +56,7 @@ class TambahMakanan extends BaseController
         $makananModel->insert([
             'user_id'      => $userId > 0 ? $userId : null,
             'nama_makanan' => $namaMakanan,
+            'kelompok'     => $kelompok,
             'porsi_label'  => $porsiLabel,
             'kalori'       => round($kalori, 1),
             'karbo_g'      => round($karbo, 2),
@@ -58,6 +65,6 @@ class TambahMakanan extends BaseController
         ]);
 
         session()->setFlashdata('pesan', "Makanan \"{$namaMakanan}\" ({$porsiLabel}) berhasil ditambahkan ke daftar.");
-        return redirect()->to(base_url('makanan'));
+        return redirect()->to(base_url('makanan') . '#kelompok-' . $kelompok);
     }
 }

@@ -10,7 +10,11 @@ $actionUrl = $actionUrl ?? base_url('makanan/tambah');
     + Tambah Makanan
 </button>
 
-<div class="modal fade" id="modalTambahMakanan" tabindex="-1" aria-labelledby="modalTambahMakananLabel" aria-hidden="true">
+<div class="modal fade gm-modal-scrollable"
+     id="modalTambahMakanan"
+     tabindex="-1"
+     aria-labelledby="modalTambahMakananLabel"
+     aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
         <div class="modal-content border-0 rounded-4 shadow">
             <div class="modal-header border-0 pb-0">
@@ -21,7 +25,7 @@ $actionUrl = $actionUrl ?? base_url('makanan/tambah');
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
             </div>
 
-            <form action="<?= esc($actionUrl) ?>" method="post">
+            <form action="<?= esc($actionUrl) ?>" method="post" class="d-flex flex-column overflow-hidden">
                 <?= csrf_field() ?>
 
                 <div class="modal-body pt-3">
@@ -33,6 +37,16 @@ $actionUrl = $actionUrl ?? base_url('makanan/tambah');
                                name="nama_makanan"
                                placeholder="Contoh: Pepes Ikan Tongkol"
                                required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="kelompok" class="form-label small fw-semibold">Kategori Jenis</label>
+                        <select class="form-select" id="kelompok" name="kelompok" required>
+                            <option value="">-- Pilih Kategori Jenis --</option>
+                            <?php foreach (\App\Models\MakananModel::KELOMPOK as $kunci => $label): ?>
+                                <option value="<?= esc($kunci) ?>"><?= esc($label) ?></option>
+                            <?php endforeach; ?>
+                        </select>
                     </div>
 
                     <div class="row g-2 mb-3">
@@ -137,18 +151,28 @@ document.addEventListener('DOMContentLoaded', function () {
     const kaloriEl  = document.getElementById('kalori');
     const previewEl = document.getElementById('previewTotalKkal');
 
+    function parseAngka(val) {
+        if (val === null || val === undefined) return 0;
+        const bersih = String(val).trim().replace(',', '.');
+        const num = parseFloat(bersih);
+        return Number.isNaN(num) ? 0 : num;
+    }
+
     function updateTotalKkal() {
         if (!previewEl) return;
 
-        const manualKal = kaloriEl ? parseFloat(kaloriEl.value) : NaN;
-        if (!Number.isNaN(manualKal) && manualKal > 0) {
-            previewEl.textContent = manualKal.toLocaleString('id-ID', { maximumFractionDigits: 1 }) + ' Kkal';
-            return;
+        const rawManual = kaloriEl ? kaloriEl.value.trim() : '';
+        if (rawManual !== '') {
+            const manualKal = parseAngka(rawManual);
+            if (manualKal > 0) {
+                previewEl.textContent = manualKal.toLocaleString('id-ID', { maximumFractionDigits: 1 }) + ' Kkal';
+                return;
+            }
         }
 
-        const k = parseFloat(karboEl?.value) || 0;
-        const p = parseFloat(proteinEl?.value) || 0;
-        const l = parseFloat(lemakEl?.value) || 0;
+        const k = parseAngka(karboEl ? karboEl.value : 0);
+        const p = parseAngka(proteinEl ? proteinEl.value : 0);
+        const l = parseAngka(lemakEl ? lemakEl.value : 0);
         const total = (4 * k) + (4 * p) + (9 * l);
 
         previewEl.textContent = total.toLocaleString('id-ID', { maximumFractionDigits: 1 }) + ' Kkal';
@@ -157,6 +181,7 @@ document.addEventListener('DOMContentLoaded', function () {
     [karboEl, proteinEl, lemakEl, kaloriEl].forEach(function (el) {
         if (el) {
             el.addEventListener('input', updateTotalKkal);
+            el.addEventListener('change', updateTotalKkal);
         }
     });
 

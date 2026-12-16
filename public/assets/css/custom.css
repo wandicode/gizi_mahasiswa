@@ -315,4 +315,51 @@ a[href*="makanan/input"].btn:hover {
   .profil-hasil-singkat {
     font-size: 0.82rem;
   }
+
+  /* Scroll aman untuk modal Tambah Makanan */
+  .gm-modal-scrollable .modal-dialog {
+    max-height: calc(100vh - 1.5rem);
+  }
+
+  .gm-modal-scrollable .modal-content {
+    max-height: calc(100vh - 1.5rem);
+    overflow: hidden;
+  }
+
+  .gm-modal-scrollable .modal-body {
+    max-height: calc(100vh - 12.5rem);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  /* Full tombol makanan default: biru muda */
+  .gm-food-btn.is-default,
+  button.gm-food-btn.is-default,
+  .gm-food-grid .gm-food-btn.is-default {
+    background-color: #cfe2ff !important;
+    border-color: #9ec5fe !important;
+    color: #084298 !important;
+    font-weight: 600 !important;
+  }
+
+  .gm-food-btn.is-default:hover,
+  button.gm-food-btn.is-default:hover {
+    background-color: #b6d4fe !important;
+    border-color: #86b7fe !important;
+    color: #052c65 !important;
+  }
+
+  .gm-food-btn.is-default[aria-expanded="true"],
+  button.gm-food-btn.is-default[aria-expanded="true"] {
+    background-color: #9ec5fe !important;
+    border-color: #6ea8fe !important;
+    color: #052c65 !important;
+    font-weight: 700 !important;
+  }
+
+  html.gm-dark-mode .gm-food-btn.is-default,
+  html.gm-dark-mode button.gm-food-btn.is-default {
+    background-color: #1e3a5f !important;
+    border-color: #3b6ea5 !important;
+    color: #9ec5fe !important;
+  }
 }

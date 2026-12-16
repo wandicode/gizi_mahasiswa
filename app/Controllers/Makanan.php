@@ -67,11 +67,25 @@ class Makanan extends BaseController
             $builder->like('nama_makanan', $keyword);
         }
 
-        $daftarMakanan = $builder->orderBy('id', 'ASC')->findAll();
+        $daftarMakanan = $builder->orderBy('nama_makanan', 'ASC')->findAll();
+
+        // Kelompokkan makanan berdasarkan kolom "kelompok"
+        $kelompokLabel = MakananModel::KELOMPOK;
+        $perKelompok   = array_fill_keys(array_keys($kelompokLabel), []);
+
+        foreach ($daftarMakanan as $item) {
+            $kunci = (string) ($item['kelompok'] ?? 'lauk');
+            if (!isset($perKelompok[$kunci])) {
+                $kunci = 'lauk';
+            }
+            $perKelompok[$kunci][] = $item;
+        }
 
         return view('makanan/index', [
             'title'         => 'Input Konsumsi Makanan (TKPI)',
             'daftarMakanan' => $daftarMakanan,
+            'perKelompok'   => $perKelompok,
+            'kelompokLabel' => $kelompokLabel,
             'keyword'       => $keyword,
             'pesan'         => session()->getFlashdata('pesan'),
         ]);

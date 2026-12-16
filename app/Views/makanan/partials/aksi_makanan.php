@@ -1,17 +1,20 @@
 <?php
 /** @var int $idMakanan */
 /** @var string $namaMakanan */
-/** @var bool $bisaDikelola */
+/** @var bool $isDefault */
+
+$isDefault = $isDefault ?? false;
 ?>
 
-<?php if ($bisaDikelola): ?>
-    <div class="d-flex justify-content-end gap-2 mb-2">
-        <button type="button"
-                class="btn btn-sm btn-outline-primary"
-                data-bs-toggle="modal"
-                data-bs-target="#modalEditMakanan<?= (int) $idMakanan ?>">
-            Edit
-        </button>
+<div class="d-flex align-items-center justify-content-end gap-2 mb-2">
+    <button type="button"
+            class="btn btn-sm btn-outline-primary"
+            data-bs-toggle="modal"
+            data-bs-target="#modalEditMakanan<?= (int) $idMakanan ?>">
+        Edit
+    </button>
+
+    <?php if (!$isDefault): ?>
         <button type="button"
                 class="btn btn-sm btn-outline-danger gm-confirm-trigger"
                 data-confirm-form="#formHapusMakanan<?= (int) $idMakanan ?>"
@@ -21,5 +24,5 @@
                 data-confirm-btn-class="btn-danger">
             Hapus
         </button>
-    </div>
-<?php endif; ?>
+    <?php endif; ?>
+</div>
