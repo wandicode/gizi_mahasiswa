@@ -2,6 +2,8 @@
   --gm-primary: #2563eb;
   --gm-primary-strong: #1d4ed8;
   --gm-primary-soft: #3b82f6;
+  --gm-success: #16a34a;
+  --gm-success-strong: #15803d;
   --gm-bg-start: #1e3a8a;
   --gm-bg-end: #0f172a;
 
@@ -288,10 +290,36 @@ body.gm-dark-mode .gm-auth-alert--success {
   opacity: 0.8;
 }
 
-.gm-submit-pill {
-  margin-top: 6px;
-  width: 70%;
-  height: 44px;
+/* =========================================================
+   TOMBOL MORPH: IDLE -> LOADING -> SUKSES (HANYA SAAT SUKSES)
+   ========================================================= */
+@keyframes gmSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes gmSuccessPop {
+  0% {
+    transform: scale(0.88);
+  }
+  65% {
+    transform: scale(1.04);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.gm-submit-pill,
+.gm-morph-btn {
+  position: relative;
+  overflow: hidden;
+  margin-top: 8px;
+  width: 72%;
+  min-width: 52px;
+  height: 46px;
+  padding: 0 22px;
   border: none;
   border-radius: 999px;
   background: linear-gradient(
@@ -302,23 +330,121 @@ body.gm-dark-mode .gm-auth-alert--success {
   );
   color: #ffffff;
   align-self: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   font-size: 0.95rem;
   font-weight: 700;
   letter-spacing: 0.04em;
   cursor: pointer;
   box-shadow: 0 12px 24px rgba(29, 78, 216, 0.28);
   transition:
-    transform 0.15s ease,
+    width 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    min-width 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    padding 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 0.34s cubic-bezier(0.34, 1.56, 0.64, 1),
+    background 0.3s ease,
+    transform 0.22s ease,
+    box-shadow 0.3s ease,
     filter 0.2s ease;
+  will-change: width, border-radius, transform, background;
 }
 
-.gm-submit-pill:hover {
+.gm-submit-pill:hover:not(:disabled),
+.gm-morph-btn:hover:not(:disabled) {
   filter: brightness(1.06);
   transform: translateY(-1px);
 }
 
-.gm-submit-pill:active {
-  transform: translateY(0);
+.gm-submit-pill:active:not(:disabled),
+.gm-morph-btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
+}
+
+.gm-morph-spinner {
+  display: none;
+  width: 18px;
+  height: 18px;
+  border: 2.5px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: gmSpin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+
+.gm-morph-check {
+  display: none;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.gm-morph-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+/* Fase Loading saat form dikirim ke server */
+.gm-morph-btn.is-loading {
+  width: 46px;
+  min-width: 46px;
+  height: 46px;
+  padding: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  box-shadow: 0 10px 22px rgba(29, 78, 216, 0.35);
+}
+
+.gm-morph-btn.is-loading .gm-morph-label,
+.gm-morph-btn.is-loading .gm-morph-check {
+  display: none;
+}
+
+.gm-morph-btn.is-loading .gm-morph-spinner {
+  display: inline-block;
+}
+
+/* Fase Sukses (hanya aktif jika benar-benar sukses) */
+.gm-morph-btn.is-success {
+  width: 78%;
+  min-width: 165px;
+  height: 46px;
+  padding: 0 22px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    #22c55e 0%,
+    var(--gm-success) 55%,
+    var(--gm-success-strong) 100%
+  );
+  box-shadow: 0 12px 24px rgba(22, 163, 74, 0.34);
+  pointer-events: none;
+  animation: gmSuccessPop 0.34s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.gm-morph-btn.is-success .gm-morph-spinner {
+  display: none;
+}
+
+.gm-morph-btn.is-success .gm-morph-check {
+  display: inline-block;
+}
+
+.gm-morph-btn.is-success .gm-morph-label {
+  display: inline-flex;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gm-submit-pill,
+  .gm-morph-btn,
+  .gm-morph-spinner,
+  .gm-morph-check {
+    transition: none !important;
+    animation: none !important;
+  }
 }
 
 .gm-auth-footer {
@@ -351,5 +477,14 @@ body.gm-dark-mode .gm-auth-link {
   .gm-blob-layer--back,
   .gm-blob-layer--glass {
     border-radius: 34px;
+  }
+
+  .gm-submit-pill,
+  .gm-morph-btn {
+    width: 82%;
+  }
+
+  .gm-morph-btn.is-success {
+    width: 86%;
   }
 }

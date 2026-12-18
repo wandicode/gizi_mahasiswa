@@ -1,179 +1,128 @@
-/* ===== Riwayat Harian: bulan dan tanggal ===== */
-.gm-bulan {
-  margin-bottom: 0.75rem;
+.gm-bulan-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
 }
 
 .gm-bulan-btn {
+  width: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
-  width: 320px;
-  max-width: 100%;
-  padding: 0.6rem 1rem;
-  font-size: 0.95rem;
+  padding: 0.85rem 1.1rem;
+  border-radius: 14px;
+  border: 1px solid rgba(15, 23, 42, 0.15);
+  background: rgba(255, 255, 255, 0.34);
+  box-shadow:
+    0 6px 18px rgba(15, 23, 42, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.58);
+  color: #0f172a;
   font-weight: 600;
-  color: #3a4256;
-  background: #f1f4f8;
-  border: 1px solid #dde3ec;
-  border-radius: 12px;
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  transition:
+    background-color 0.16s ease,
+    border-color 0.16s ease;
 }
 
-.gm-bulan-btn:hover {
-  background: #e8edf4;
-}
-
-.gm-bulan-btn .gm-chev {
-  transition: transform 0.18s ease;
-}
-
+.gm-bulan-btn:hover,
 .gm-bulan-btn[aria-expanded="true"] {
-  background: #e8f5ee;
-  border-color: #b7dfc7;
-  color: #146c43;
-}
-
-.gm-bulan-btn[aria-expanded="true"] .gm-chev {
-  transform: rotate(180deg);
+  background: rgba(255, 255, 255, 0.48);
+  border-color: rgba(15, 23, 42, 0.22);
 }
 
 .gm-bulan-panel {
-  margin-top: 0.6rem;
-  padding: 0.9rem 1rem;
-  background: #ffffff;
-  border: 1px solid #e3e8ef;
-  border-radius: 14px;
-  max-width: 100%;
-  overflow: hidden;
+  margin-top: 0.5rem;
+  padding: 0.95rem;
+  border-radius: 16px;
+  border: 1px solid rgba(15, 23, 42, 0.13);
+  background: rgba(255, 255, 255, 0.2);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
 }
 
-.gm-kalender {
-  display: grid;
-  grid-template-columns: repeat(7, 42px);
-  gap: 0.4rem;
-  max-width: 100%;
+.gm-tgl-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
 }
 
 .gm-tgl-btn {
-  width: 42px;
-  height: 42px;
-  font-weight: 600;
-  color: #3a4256;
-  background: #ffffff;
-  border: 1px solid #d9dfe8;
+  min-width: 2.65rem;
+  height: 2.45rem;
+  padding: 0 0.65rem;
   border-radius: 10px;
+  border: 1px solid rgba(15, 23, 42, 0.16);
+  background: rgba(255, 255, 255, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  color: #0f172a;
+  font-weight: 600;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition:
+    transform 0.14s ease,
+    background-color 0.14s ease;
 }
 
 .gm-tgl-btn:hover {
-  border-color: #198754;
-  background: #f1faf5;
+  background: rgba(255, 255, 255, 0.5);
+  transform: translateY(-1px);
 }
 
-.gm-tgl-btn[aria-expanded="true"] {
+.gm-tgl-btn.active,
+.gm-tgl-btn.is-active {
+  background: rgba(25, 135, 84, 0.88);
+  border-color: rgba(25, 135, 84, 0.95);
   color: #ffffff;
-  background: #198754;
-  border-color: #198754;
 }
 
-.gm-hari-panel {
-  margin-top: 1rem;
-  padding-top: 0.9rem;
-  border-top: 1px dashed #cfd6df;
-  max-width: 100%;
-  min-width: 0;
-}
-
-.gm-hari-judul {
-  margin: 0 0 0.5rem;
-  font-size: 1rem;
-  font-weight: 700;
-}
-
-.gm-table-hari {
-  min-width: 640px;
-}
-
-.gm-hari-total {
+.gm-ringkasan-bar {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem;
-  margin-top: 0.5rem;
+  gap: 0.45rem;
+  margin-top: 0.75rem;
 }
 
-.gm-hari-total span {
+.gm-ringkasan-pill {
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  background: rgba(255, 255, 255, 0.3);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  color: #0f172a;
   font-size: 0.82rem;
   font-weight: 600;
-  padding: 0.3rem 0.7rem;
-  background: #f1f4f8;
-  border-radius: 999px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 
-/* ===== Responsif Handphone ===== */
-@media (max-width: 576px) {
-  .gm-bulan-btn {
-    width: 100%;
-  }
-
-  .gm-bulan-panel {
-    padding: 0.75rem;
-  }
-
-  .gm-kalender {
-    grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));
-    gap: 0.35rem;
-  }
-
-  .gm-tgl-btn {
-    width: 100%;
-    height: 38px;
-    font-size: 0.88rem;
-  }
-
-  .gm-table-hari {
-    min-width: 520px;
-  }
-
-  .gm-hari-total {
-    gap: 0.4rem;
-  }
-
-  .gm-hari-total span {
-    font-size: 0.78rem;
-    padding: 0.25rem 0.6rem;
-  }
-
-  .gm-hari-total .ms-auto {
-    margin-left: 0 !important;
-    width: 100%;
-    text-align: center;
-  }
+/* Mode gelap */
+html.gm-dark-mode .gm-bulan-btn {
+  background: rgba(15, 23, 42, 0.52);
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  color: #f8fafc;
 }
 
-/* ===== Mode gelap ===== */
+html.gm-dark-mode .gm-bulan-btn:hover,
+html.gm-dark-mode .gm-bulan-btn[aria-expanded="true"] {
+  background: rgba(30, 41, 59, 0.68);
+}
+
 html.gm-dark-mode .gm-bulan-panel {
-  background: #1e293b;
-  border-color: #334155;
-  color: #e2e8f0;
+  background: rgba(15, 23, 42, 0.38);
+  border-color: rgba(255, 255, 255, 0.14);
 }
 
 html.gm-dark-mode .gm-tgl-btn {
-  background: #1e293b;
-  border-color: #475569;
-  color: #e2e8f0;
+  background: rgba(30, 41, 59, 0.55);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #f8fafc;
 }
 
-html.gm-dark-mode .gm-tgl-btn:hover {
-  background: #243b35;
-}
-
-html.gm-dark-mode .gm-bulan-btn {
-  background: #243049;
-  border-color: #334155;
-  color: #e2e8f0;
-}
-
-html.gm-dark-mode .gm-hari-total span {
-  background: #243049;
-  color: #9fb0c8;
+html.gm-dark-mode .gm-ringkasan-pill {
+  background: rgba(30, 41, 59, 0.6);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #f8fafc;
 }

@@ -53,7 +53,7 @@ class TambahMakanan extends BaseController
         $userId = (int) session()->get('user_id');
 
         $makananModel = new MakananModel();
-        $makananModel->insert([
+        $insertedId   = $makananModel->insert([
             'user_id'      => $userId > 0 ? $userId : null,
             'nama_makanan' => $namaMakanan,
             'kelompok'     => $kelompok,
@@ -63,6 +63,11 @@ class TambahMakanan extends BaseController
             'protein_g'    => round($protein, 2),
             'lemak_g'      => round($lemak, 2),
         ]);
+
+        if ($insertedId === false) {
+            session()->setFlashdata('pesan', 'Gagal menyimpan makanan baru ke database.');
+            return redirect()->to(base_url('makanan'));
+        }
 
         session()->setFlashdata('pesan', "Makanan \"{$namaMakanan}\" ({$porsiLabel}) berhasil ditambahkan ke daftar.");
         return redirect()->to(base_url('makanan') . '#kelompok-' . $kelompok);

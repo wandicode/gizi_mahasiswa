@@ -1,3 +1,4 @@
+<?php $hasSuccess = !empty($pesan); ?>
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -6,8 +7,9 @@
     <title><?= esc($title ?? 'Masuk - GiziMahasiswa') ?></title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="<?= base_url('assets/css/mascot.css') ?>">
-    <link rel="stylesheet" href="<?= base_url('assets/css/auth_blob.css') ?>">
+    <link rel="stylesheet" href="<?= base_url('assets/css/auth_blob.css') ?>?v=morph5">
     <link rel="stylesheet" href="<?= base_url('assets/css/auth_mascot.css') ?>">
+    <link rel="stylesheet" href="<?= base_url('assets/css/auth_glass.css') ?>?v=<?= @filemtime(FCPATH . 'assets/css/auth_glass.css') ?>">
 </head>
 <body class="gm-auth-body">
     <div class="gm-auth-bg" aria-hidden="true">
@@ -45,7 +47,7 @@
                     </div>
                 <?php endif; ?>
 
-                <form method="post" action="<?= base_url('auth/login') ?>" class="gm-auth-form">
+                <form method="post" action="<?= base_url('auth/login') ?>" class="gm-auth-form" id="gmLoginForm">
                     <?= csrf_field() ?>
 
                     <div class="gm-field-row">
@@ -91,8 +93,17 @@
                         </div>
                     </div>
 
-                    <button type="submit" class="gm-submit-pill">
-                        Masuk
+                    <button type="submit"
+                            class="gm-submit-pill gm-morph-btn <?= $hasSuccess ? 'is-success' : '' ?>"
+                            id="gmLoginSubmitBtn"
+                            data-min-loading-ms="850"
+                            data-redirect-delay-ms="550"
+                            data-fallback-redirect="<?= base_url() ?>">
+                        <span class="gm-morph-spinner" aria-hidden="true"></span>
+                        <svg class="gm-morph-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        <span class="gm-morph-label" data-default-text="Masuk" data-success-text="Berhasil"><?= $hasSuccess ? 'Berhasil' : 'Masuk' ?></span>
                     </button>
                 </form>
 
@@ -104,7 +115,8 @@
         </section>
     </main>
 
-    <!-- Aksi maskot -->
+    <!-- Aksi maskot & animasi tombol auth -->
     <script src="<?= base_url('assets/js/mascot.js') ?>"></script>
+    <script src="<?= base_url('assets/js/auth_morph.js') ?>?v=1.0"></script>
 </body>
 </html>

@@ -1,0 +1,161 @@
+:root {
+  --gm-bg-canvas:
+    radial-gradient(
+      circle at 12% 16%,
+      rgba(37, 99, 235, 0.24),
+      transparent 44%
+    ),
+    radial-gradient(
+      circle at 86% 18%,
+      rgba(13, 148, 136, 0.2),
+      transparent 46%
+    ),
+    radial-gradient(
+      circle at 72% 85%,
+      rgba(124, 58, 237, 0.14),
+      transparent 48%
+    ),
+    linear-gradient(155deg, #cbd5e1 0%, #bfccdc 52%, #b4c3d6 100%);
+  --gm-glass-bg: rgba(241, 245, 249, 0.42);
+  --gm-glass-elevated: rgba(226, 232, 240, 0.68);
+  --gm-glass-shell: rgba(203, 213, 225, 0.52);
+  --gm-glass-border: rgba(15, 23, 42, 0.14);
+  --gm-glass-edge: rgba(255, 255, 255, 0.58);
+  --gm-glass-shadow: 0 12px 28px rgba(15, 23, 42, 0.1);
+  --gm-glass-blur: 18px;
+}
+
+html.gm-dark-mode {
+  --gm-bg-canvas:
+    radial-gradient(
+      circle at 14% 16%,
+      rgba(59, 130, 246, 0.34),
+      transparent 46%
+    ),
+    radial-gradient(
+      circle at 86% 22%,
+      rgba(16, 185, 129, 0.22),
+      transparent 46%
+    ),
+    radial-gradient(circle at 60% 90%, rgba(239, 68, 68, 0.2), transparent 50%),
+    linear-gradient(160deg, #070c16 0%, #0d1526 55%, #111c33 100%);
+  --gm-glass-bg: rgba(15, 23, 42, 0.46);
+  --gm-glass-elevated: rgba(30, 41, 59, 0.56);
+  --gm-glass-shell: rgba(10, 16, 30, 0.56);
+  --gm-glass-border: rgba(255, 255, 255, 0.22);
+  --gm-glass-edge: rgba(255, 255, 255, 0.08);
+  --gm-glass-shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
+  --gm-glass-blur: 20px;
+}
+
+html,
+body {
+  min-height: 100%;
+  margin-top: 0 !important;
+}
+
+body:not(.gm-auth-body) {
+  background: var(--gm-bg-canvas) !important;
+  background-attachment: fixed !important;
+}
+
+.gm-shell,
+.gm-body-wrap,
+.gm-main-content,
+.gm-main-content > main {
+  background: transparent !important;
+}
+
+.gm-topbar,
+.gm-sidebar,
+.card,
+.modal-content,
+.dropdown-menu,
+footer.bg-white {
+  backdrop-filter: blur(var(--gm-glass-blur)) saturate(155%) !important;
+  -webkit-backdrop-filter: blur(var(--gm-glass-blur)) saturate(155%) !important;
+}
+
+/* Mode terang */
+:root:not(.gm-dark-mode) .gm-topbar {
+  background: linear-gradient(
+    135deg,
+    rgba(21, 114, 232, 0.8),
+    rgba(18, 88, 184, 0.86)
+  ) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.22) !important;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.14) !important;
+}
+
+:root:not(.gm-dark-mode) .gm-sidebar {
+  background: var(--gm-glass-shell) !important;
+  color: #1e293b !important;
+  border-right: 1px solid rgba(15, 23, 42, 0.14) !important;
+  box-shadow: inset -1px 0 0 var(--gm-glass-edge) !important;
+}
+
+:root:not(.gm-dark-mode) .gm-sidebar .nav-link,
+:root:not(.gm-dark-mode) .gm-sidebar .gm-nav-label,
+:root:not(.gm-dark-mode) .gm-sidebar .fw-semibold {
+  color: #1e293b !important;
+}
+
+:root:not(.gm-dark-mode) .gm-sidebar .nav-link.active {
+  color: #ffffff !important;
+}
+
+:root:not(.gm-dark-mode) .card,
+:root:not(.gm-dark-mode) footer.bg-white {
+  background: var(--gm-glass-bg) !important;
+  border: 1px solid var(--gm-glass-border) !important;
+  box-shadow:
+    var(--gm-glass-shadow),
+    inset 0 1px 0 var(--gm-glass-edge) !important;
+  color: #1e293b !important;
+}
+
+:root:not(.gm-dark-mode) .dropdown-menu {
+  background: rgba(241, 245, 249, 0.82) !important;
+  border: 1px solid var(--gm-glass-border) !important;
+  box-shadow:
+    var(--gm-glass-shadow),
+    inset 0 1px 0 var(--gm-glass-edge) !important;
+  color: #1e293b !important;
+  z-index: 1080 !important;
+}
+
+/* Mode gelap */
+html.gm-dark-mode .gm-topbar {
+  background: rgba(15, 23, 42, 0.58) !important;
+  border-bottom: 1px solid var(--gm-glass-border) !important;
+}
+
+html.gm-dark-mode .gm-sidebar {
+  background: var(--gm-glass-shell) !important;
+  border-right: 1px solid var(--gm-glass-border) !important;
+}
+
+html.gm-dark-mode .card {
+  background: var(--gm-glass-bg) !important;
+  border-color: var(--gm-glass-border) !important;
+  color: #f8fafc !important;
+}
+
+html.gm-dark-mode .dropdown-menu {
+  background: rgba(15, 23, 42, 0.84) !important;
+  border-color: var(--gm-glass-border) !important;
+  color: #f8fafc !important;
+  z-index: 1080 !important;
+}
+
+@media (max-width: 991.98px) {
+  :root {
+    --gm-glass-blur: 12px;
+  }
+  html.gm-dark-mode {
+    --gm-glass-blur: 14px;
+  }
+  body:not(.gm-auth-body) {
+    background-attachment: scroll !important;
+  }
+}

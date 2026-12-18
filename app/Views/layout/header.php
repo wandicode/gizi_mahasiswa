@@ -2,6 +2,11 @@
 $uriSegment = service('uri')->getSegment(1);
 $namaUser   = $user['nama'] ?? session()->get('nama') ?? 'Mahasiswa';
 $nimUser    = $user['nim'] ?? session()->get('nim') ?? '-';
+
+$gmAssetVer = static function (string $relativePath, string $fallback = '1.0'): string {
+    $fullPath = rtrim(FCPATH, "/\\") . DIRECTORY_SEPARATOR . ltrim(str_replace(['/', '\\'], DIRECTORY_SEPARATOR, $relativePath), DIRECTORY_SEPARATOR);
+    return is_file($fullPath) ? (string) filemtime($fullPath) : $fallback;
+};
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -21,11 +26,19 @@ $nimUser    = $user['nim'] ?? session()->get('nim') ?? '-';
     </script>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="<?= base_url('assets/css/custom.css') ?>?v=2.1" rel="stylesheet">
-    <link href="<?= base_url('assets/css/theme_mode.css') ?>?v=1.3" rel="stylesheet">
-    <link href="<?= base_url('assets/css/toast.css') ?>?v=1.0" rel="stylesheet">
-    <link href="<?= base_url('assets/css/mascot.css') ?>?v=1.0" rel="stylesheet">
-    <link href="<?= base_url('assets/css/mascot_chart.css') ?>?v=1.0" rel="stylesheet">
+    <link href="<?= base_url('assets/css/custom.css') ?>?v=<?= esc($gmAssetVer('assets/css/custom.css', '2.1')) ?>" rel="stylesheet">
+    <link href="<?= base_url('assets/css/theme_mode.css') ?>?v=<?= esc($gmAssetVer('assets/css/theme_mode.css', '1.2')) ?>" rel="stylesheet">
+    <link href="<?= base_url('assets/css/glass_theme.css') ?>?v=<?= esc($gmAssetVer('assets/css/glass_theme.css', '1.4')) ?>" rel="stylesheet">
+    <link href="<?= base_url('assets/css/glass_components.css') ?>?v=<?= esc($gmAssetVer('assets/css/glass_components.css', '1.0')) ?>" rel="stylesheet">
+    <link href="<?= base_url('assets/css/toast.css') ?>?v=<?= esc($gmAssetVer('assets/css/toast.css', '1.0')) ?>" rel="stylesheet">
+    <link href="<?= base_url('assets/css/mascot.css') ?>?v=<?= esc($gmAssetVer('assets/css/mascot.css', '1.0')) ?>" rel="stylesheet">
+    <link href="<?= base_url('assets/css/mascot_chart.css') ?>?v=<?= esc($gmAssetVer('assets/css/mascot_chart.css', '1.0')) ?>" rel="stylesheet">
+    <link href="<?= base_url('assets/css/header_mascot.css') ?>?v=<?= esc($gmAssetVer('assets/css/header_mascot.css', '1.6')) ?>" rel="stylesheet">
+    <link href="<?= base_url('assets/css/halo_typing.css') ?>?v=<?= esc($gmAssetVer('assets/css/halo_typing.css', '1.3')) ?>" rel="stylesheet">
+    <?php if ($uriSegment === 'riwayat-harian'): ?>
+        <link href="<?= base_url('assets/css/riwayat_bulan_tgl.css') ?>?v=<?= esc($gmAssetVer('assets/css/riwayat_bulan_tgl.css', '1.0')) ?>" rel="stylesheet">
+        <link href="<?= base_url('assets/css/riwayat_tabel.css') ?>?v=<?= esc($gmAssetVer('assets/css/riwayat_tabel.css', '1.0')) ?>" rel="stylesheet">
+    <?php endif; ?>
 </head>
 <body>
 <div class="gm-shell">
@@ -38,11 +51,33 @@ $nimUser    = $user['nim'] ?? session()->get('nim') ?? '-';
                 &#9776;
             </button>
 
-            <a href="<?= base_url() ?>" class="text-white text-decoration-none fw-bold fs-5 d-flex align-items-center gap-2">
-                <span class="d-inline-flex align-items-center justify-content-center rounded-3 bg-white text-primary fw-bold"
-                      style="width: 32px; height: 32px; font-size: 0.95rem;">
-                    GM
-                </span>
+            <a href="<?= base_url() ?>" class="text-white text-decoration-none fw-bold fs-5 d-flex align-items-center gap-2 gm-header-brand">
+                <svg class="gm-header-mascot-icon"
+                     width="48"
+                     height="48"
+                     viewBox="0 0 120 120"
+                     aria-hidden="true">
+                    <path d="M60 22 C52 10, 36 12, 36 24 C46 25, 54 24, 60 22 Z" fill="#22c55e" />
+                    <path d="M60 22 C68 10, 84 12, 84 24 C74 25, 66 24, 60 22 Z" fill="#4ade80" />
+                    <line x1="60" y1="22" x2="60" y2="30" stroke="#16a34a" stroke-width="3" stroke-linecap="round" />
+
+                    <circle cx="60" cy="64" r="34" fill="#3b82f6" />
+                    <circle cx="60" cy="64" r="34" fill="none" stroke="#93c5fd" stroke-width="2.5" opacity="0.55" />
+
+                    <ellipse cx="38" cy="70" rx="5.5" ry="3.5" fill="#fb7185" opacity="0.75" />
+                    <ellipse cx="82" cy="70" rx="5.5" ry="3.5" fill="#fb7185" opacity="0.75" />
+
+                    <circle cx="47" cy="60" r="4.5" fill="#ffffff" />
+                    <circle cx="48" cy="60" r="2.2" fill="#0f172a" />
+                    <circle cx="73" cy="60" r="4.5" fill="#ffffff" />
+                    <circle cx="74" cy="60" r="2.2" fill="#0f172a" />
+
+                    <path d="M52 72 Q60 78 68 72"
+                          fill="none"
+                          stroke="#ffffff"
+                          stroke-width="2.8"
+                          stroke-linecap="round" />
+                </svg>
                 <span>GiziMahasiswa</span>
             </a>
         </div>

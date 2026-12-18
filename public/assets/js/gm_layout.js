@@ -58,7 +58,8 @@ document.addEventListener("DOMContentLoaded", function () {
   const confirmBtnEl = document.getElementById("gmGlobalConfirmBtn");
 
   if (confirmModalEl && confirmBtnEl && typeof bootstrap !== "undefined") {
-    const globalConfirmModal = new bootstrap.Modal(confirmModalEl);
+    const globalConfirmModal =
+      bootstrap.Modal.getOrCreateInstance(confirmModalEl);
     let pendingFormSelector = "";
 
     document.addEventListener("click", function (e) {
@@ -129,4 +130,109 @@ document.addEventListener("DOMContentLoaded", function () {
       }, 300);
     }, delayMs);
   });
+
+  function syncModalStacking(activeModalEl) {
+    const backdrops = Array.from(document.querySelectorAll(".modal-backdrop"));
+    backdrops.forEach(function (backdrop, idx) {
+      if (idx < backdrops.length - 1) {
+        backdrop.remove();
+      } else {
+        backdrop.style.zIndex = "1050";
+        backdrop.style.pointerEvents = "auto";
+      }
+    });
+
+    if (activeModalEl) {
+      if (activeModalEl.parentElement !== document.body) {
+        document.body.appendChild(activeModalEl);
+      }
+      activeModalEl.style.zIndex = "1060";
+      activeModalEl.style.pointerEvents = "auto";
+    }
+  }
+
+  function cleanupOrphanModalBackdrops() {
+    const hasOpenModal = document.querySelector(".modal.show") !== null;
+    if (hasOpenModal) {
+      syncModalStacking(document.querySelector(".modal.show"));
+      return;
+    }
+
+    document.querySelectorAll(".modal-backdrop").forEach(function (backdrop) {
+      backdrop.remove();
+    });
+
+    document.body.classList.remove("modal-open");
+    document.body.style.removeProperty("overflow");
+    document.body.style.removeProperty("padding-right");
+  }
+
+  document.addEventListener("show.bs.modal", function (e) {
+    const modalEl = e.target;
+    if (modalEl && modalEl.classList && modalEl.classList.contains("modal")) {
+      if (modalEl.parentElement !== document.body) {
+        document.body.appendChild(modalEl);
+      }
+    }
+  });
+
+  document.addEventListener("shown.bs.modal", function (e) {
+    syncModalStacking(e.target);
+  });
+
+  document.addEventListener("hidden.bs.modal", function () {
+    setTimeout(cleanupOrphanModalBackdrops, 50);
+  });
+
+  window.addEventListener("pageshow", cleanupOrphanModalBackdrops);
+
+  document.addEventListener("click", function (e) {
+    const dismissBtn = e.target.closest(
+      '[data-bs-dismiss="modal"], .btn-close',
+    );
+    if (!dismissBtn) return;
+
+    const modalEl = dismissBtn.closest(".modal");
+    if (modalEl && typeof bootstrap !== "undefined") {
+      const instance = bootstrap.Modal.getInstance(modalEl);
+      if (instance) {
+        instance.hide();
+      }
+    }
+    setTimeout(cleanupOrphanModalBackdrops, 220);
+  });
 });
+
+function safeJsonParse(rawText, fallback = null) {
+  if (typeof rawText !== "string") return fallback;
+  const cleaned = rawText.replace(/^\uFEFF/, "").trim();
+  if (!cleaned) return fallback;
+
+  try {
+    return JSON.parse(cleaned);
+  } catch (err) {
+    console.warn(
+      "gm_layout.js: respon/data bukan JSON valid:",
+      cleaned.slice(0, 120),
+    );
+    return fallback;
+  }
+}
+
+async function fetchJsonSafe(url, options = {}) {
+  const response = await fetch(url, options);
+  const contentType = response.headers.get("content-type") || "";
+  const rawText = await response.text();
+
+  if (!response.ok || !contentType.toLowerCase().includes("application/json")) {
+    console.warn(
+      "gm_layout.js: endpoint tidak mengembalikan JSON:",
+      url,
+      response.status,
+      rawText.slice(0, 120),
+    );
+    return null;
+  }
+
+  return safeJsonParse(rawText, null);
+}

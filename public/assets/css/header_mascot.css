@@ -1,0 +1,31 @@
+/* Maskot statis langsung di navbar / header (tanpa kotak & tanpa atraksi) */
+header.gm-topbar .gm-header-brand {
+  margin-left: -6px;
+  gap: 0px !important;
+  position: relative;
+}
+
+@media (min-width: 992px) {
+  header.gm-topbar .gm-header-brand {
+    margin-left: 28px;
+  }
+}
+
+header.gm-topbar .gm-header-brand span {
+  margin-left: -2px;
+}
+
+header.gm-topbar svg.gm-header-mascot-icon {
+  width: 48px !important;
+  height: 48px !important;
+  min-width: 48px !important;
+  min-height: 48px !important;
+  max-width: none !important;
+  max-height: none !important;
+  flex-shrink: 0;
+  display: block;
+  overflow: visible;
+  animation: none !important;
+  transform: none !important;
+  transition: none !important;
+}

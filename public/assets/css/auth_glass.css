@@ -1,0 +1,293 @@
+/* Tema frosted glass sangat blur + pembiasan biru khusus halaman Login & Register */
+html:has(body.gm-auth-body),
+body.gm-auth-body {
+  height: 100dvh;
+  min-height: 100dvh;
+  max-height: 100dvh;
+  margin: 0;
+  overflow: hidden !important;
+  overscroll-behavior: none !important;
+}
+
+body.gm-auth-body {
+  background:
+    radial-gradient(
+      circle at 22% 24%,
+      rgba(125, 211, 252, 0.34),
+      transparent 42%
+    ),
+    radial-gradient(
+      circle at 78% 30%,
+      rgba(59, 130, 246, 0.3),
+      transparent 48%
+    ),
+    radial-gradient(
+      circle at 65% 84%,
+      rgba(14, 165, 233, 0.22),
+      transparent 46%
+    ),
+    linear-gradient(155deg, #16379c 0%, #1d4ed8 52%, #0d2154 100%) !important;
+  background-attachment: fixed !important;
+}
+
+body.gm-auth-body .gm-auth-bg,
+body.gm-auth-body .gm-auth-container,
+body.gm-auth-body .gm-blob-stage {
+  position: relative;
+  background: transparent !important;
+}
+
+body.gm-auth-body .gm-auth-container {
+  height: 100dvh;
+  min-height: 100dvh;
+  max-height: 100dvh;
+  width: 100%;
+  padding: 18px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden !important;
+}
+
+/* Cegah bentuk mangga mengecil/pipih di layar desktop */
+body.gm-auth-body .gm-blob-stage {
+  width: min(500px, 92vw);
+  max-width: 500px;
+}
+
+body.gm-auth-body .gm-blob-layer,
+body.gm-auth-body .gm-blob-layer--back,
+body.gm-auth-body .gm-blob-layer--glass {
+  pointer-events: none !important;
+}
+
+/* Matikan bayangan kotak/offset di layer belakang */
+body.gm-auth-body .gm-blob-layer--back {
+  z-index: 0 !important;
+  opacity: 0.25 !important;
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  filter: none !important;
+}
+
+/* Lapisan kaca: sangat blur/frosted + kilau tepi tanpa bayangan kotak */
+body.gm-auth-body .gm-blob-layer--glass {
+  z-index: 1 !important;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.3) 0%,
+    rgba(219, 234, 254, 0.16) 52%,
+    rgba(30, 64, 175, 0.2) 100%
+  ) !important;
+  border: 1px solid rgba(255, 255, 255, 0.5) !important;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.65),
+    inset 0 -12px 26px rgba(186, 230, 253, 0.2) !important;
+  backdrop-filter: blur(40px) saturate(185%) brightness(1.06) !important;
+  -webkit-backdrop-filter: blur(40px) saturate(185%) brightness(1.06) !important;
+  transform: translateZ(0);
+}
+
+body.gm-auth-body .gm-auth-content {
+  position: relative !important;
+  z-index: 2 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Teks di atas kaca */
+body.gm-auth-body .gm-auth-heading {
+  color: #ffffff !important;
+  text-shadow: 0 2px 14px rgba(2, 6, 23, 0.25);
+}
+
+body.gm-auth-body .gm-auth-brand {
+  color: #dbeafe !important;
+}
+
+body.gm-auth-body .gm-auth-desc,
+body.gm-auth-body .gm-auth-footer {
+  color: rgba(241, 245, 249, 0.9) !important;
+}
+
+body.gm-auth-body .gm-auth-link {
+  color: #ffffff !important;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Blok Nama & NIM: badge squircle biru + kapsul frosted glass (tanpa kotak ganda) */
+body.gm-auth-body .gm-field-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+body.gm-auth-body .gm-icon-badge {
+  flex: 0 0 52px;
+  width: 52px;
+  height: 52px;
+  border-radius: 16px !important;
+  background: rgba(37, 99, 235, 0.78) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.36) !important;
+  box-shadow: 0 8px 20px rgba(2, 6, 23, 0.22) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+body.gm-auth-body .gm-pill-wrap {
+  flex: 1 1 auto;
+  min-width: 0;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, 0.2) !important;
+  border: 1px solid rgba(255, 255, 255, 0.42) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  padding: 0 22px;
+  overflow: hidden;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+body.gm-auth-body .gm-pill-wrap:focus-within {
+  background: rgba(255, 255, 255, 0.28) !important;
+  border-color: rgba(255, 255, 255, 0.72) !important;
+}
+
+body.gm-auth-body .gm-pill-input,
+body.gm-auth-body .gm-pill-input:hover,
+body.gm-auth-body .gm-pill-input:focus,
+body.gm-auth-body .gm-pill-input:focus-visible {
+  width: 100%;
+  height: 52px;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  outline: none !important;
+  padding: 0 !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  caret-color: #ffffff !important;
+}
+
+body.gm-auth-body .gm-pill-input::placeholder {
+  color: rgba(241, 245, 249, 0.78) !important;
+  opacity: 1;
+}
+
+/* Hilangkan kotak abu-abu autofill tanpa mengubah warna kapsul */
+body.gm-auth-body .gm-pill-input:-webkit-autofill,
+body.gm-auth-body .gm-pill-input:-webkit-autofill:hover,
+body.gm-auth-body .gm-pill-input:-webkit-autofill:focus,
+body.gm-auth-body .gm-pill-input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 1000px transparent inset !important;
+  box-shadow: 0 0 0 1000px transparent inset !important;
+  -webkit-text-fill-color: #ffffff !important;
+  transition: background-color 99999s ease-in-out 0s;
+}
+
+body.gm-auth-body .gm-submit-pill {
+  background: linear-gradient(135deg, #3b82f6, #2563eb) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.32) !important;
+  border-radius: 999px !important;
+  box-shadow: 0 12px 28px rgba(37, 99, 235, 0.42) !important;
+}
+
+/* Kembalikan warna hijau saat tombol Masuk/Daftar masuk status selesai/berhasil */
+body.gm-auth-body .gm-submit-pill.is-success,
+body.gm-auth-body .gm-submit-pill.is-done,
+body.gm-auth-body .gm-submit-pill.btn-success,
+body.gm-auth-body .gm-submit-pill[data-state="success"],
+body.gm-auth-body .gm-submit-pill[data-status="success"],
+body.gm-auth-body .gm-submit-pill[data-state="done"],
+body.gm-auth-body .gm-submit-pill.gm-btn--success {
+  background: linear-gradient(135deg, #22c55e, #16a34a) !important;
+  color: #ffffff !important;
+  border-color: rgba(187, 247, 208, 0.55) !important;
+  box-shadow: 0 12px 28px rgba(22, 163, 74, 0.42) !important;
+}
+
+body.gm-auth-body .gm-auth-alert--danger {
+  background: rgba(127, 29, 29, 0.54) !important;
+  border: 1px solid rgba(248, 113, 113, 0.55) !important;
+  color: #fecaca !important;
+}
+
+body.gm-auth-body .gm-auth-alert--success {
+  background: rgba(20, 83, 45, 0.54) !important;
+  border: 1px solid rgba(74, 222, 128, 0.55) !important;
+  color: #bbf7d0 !important;
+}
+
+/* Mode gelap (jika html.gm-dark-mode aktif) */
+html.gm-dark-mode body.gm-auth-body {
+  background:
+    radial-gradient(
+      circle at 20% 18%,
+      rgba(59, 130, 246, 0.24),
+      transparent 48%
+    ),
+    linear-gradient(160deg, #071126 0%, #0d1d42 55%, #060d1c 100%) !important;
+}
+
+html.gm-dark-mode body.gm-auth-body .gm-blob-layer--glass {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.18) 0%,
+    rgba(15, 23, 42, 0.3) 100%
+  ) !important;
+  border-color: rgba(255, 255, 255, 0.3) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    inset 0 -10px 22px rgba(59, 130, 246, 0.16) !important;
+  backdrop-filter: blur(40px) saturate(175%) !important;
+  -webkit-backdrop-filter: blur(40px) saturate(175%) !important;
+}
+
+html.gm-dark-mode body.gm-auth-body .gm-pill-wrap {
+  background: rgba(15, 23, 42, 0.38) !important;
+  border-color: rgba(255, 255, 255, 0.26) !important;
+}
+
+@media (max-width: 991.98px) {
+  body.gm-auth-body {
+    background-attachment: scroll !important;
+  }
+  body.gm-auth-body .gm-auth-container {
+    padding: 12px;
+  }
+  body.gm-auth-body .gm-blob-stage {
+    width: auto;
+    max-width: none;
+  }
+  body.gm-auth-body .gm-blob-layer--glass {
+    transform: none !important;
+    will-change: auto !important;
+    background-clip: padding-box;
+    backdrop-filter: blur(14px) saturate(145%) brightness(1.03) !important;
+    -webkit-backdrop-filter: blur(14px) saturate(145%) brightness(1.03) !important;
+  }
+  body.gm-auth-body .gm-pill-wrap {
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+  }
+}

@@ -32,16 +32,24 @@ $totalMakro = $karboVal + $proteinVal + $lemakVal;
 $sisaGrafik = max(0.0, $tdeeVal - $masukVal);
 
 $adaRiwayat = (bool) ($adaDataRiwayat ?? (!empty($logs) && $masukVal > 0));
+$sapaanHalo = 'Halo, ' . ($user['nama'] ?? session()->get('nama') ?? 'Mahasiswa');
 ?>
 
 <?= view('dashboard/partials/toast_notifikasi', ['pesan' => $pesan ?? null]) ?>
 
 <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
     <div>
-        <h4 class="fw-bold mb-0">Halo, <?= esc($user['nama'] ?? session()->get('nama') ?? 'Mahasiswa') ?></h4>
-        <small class="text-muted">
-            NIM: <strong><?= esc($user['nim'] ?? session()->get('nim') ?? '-') ?></strong> &bull;
-            Rekap konsumsi harian &bull; <?= esc($tanggal) ?>
+        <h4 class="fw-bold mb-0">
+            <span id="gmHaloTyping"
+                  class="gm-typing-greeting"
+                  data-typing-text="<?= esc($sapaanHalo, 'attr') ?>"><?= esc($sapaanHalo) ?></span>
+        </h4>
+        <small class="text-muted gm-halo-meta">
+            <span class="gm-meta-item">NIM: <strong><?= esc($user['nim'] ?? session()->get('nim') ?? '-') ?></strong></span>
+            <span class="gm-meta-sep" aria-hidden="true">&bull;</span>
+            <span class="gm-meta-item">Rekap harian</span>
+            <span class="gm-meta-sep" aria-hidden="true">&bull;</span>
+            <span class="gm-meta-item gm-meta-date"><?= esc($tanggal) ?></span>
         </small>
     </div>
 

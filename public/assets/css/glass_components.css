@@ -1,0 +1,205 @@
+/* Mode terang */
+:root:not(.gm-dark-mode) .form-control,
+:root:not(.gm-dark-mode) .form-select,
+:root:not(.gm-dark-mode) .input-group-text {
+  background-color: rgba(255, 255, 255, 0.46) !important;
+  border-color: rgba(15, 23, 42, 0.16) !important;
+  color: #0f172a !important;
+}
+
+:root:not(.gm-dark-mode) .table,
+:root:not(.gm-dark-mode) .table > :not(caption) > * > * {
+  background-color: transparent !important;
+  border-color: rgba(15, 23, 42, 0.12) !important;
+  color: #1e293b !important;
+}
+
+:root:not(.gm-dark-mode) .table thead th {
+  background-color: rgba(100, 116, 139, 0.22) !important;
+  color: #0f172a !important;
+}
+
+:root:not(.gm-dark-mode) .table tbody tr {
+  background-color: rgba(241, 245, 249, 0.34) !important;
+}
+
+:root:not(.gm-dark-mode) .table tbody tr > td:first-child {
+  background-color: rgba(124, 58, 237, 0.18) !important;
+  color: #1e1b4b !important;
+  font-weight: 600;
+}
+
+/* Dropdown kaca (mode terang — ekstra blur) */
+:root:not(.gm-dark-mode) .dropdown-menu {
+  --bs-dropdown-bg: transparent !important;
+  background-color: rgba(248, 250, 252, 0.93) !important;
+  backdrop-filter: blur(36px) saturate(180%) brightness(1.04) !important;
+  -webkit-backdrop-filter: blur(36px) saturate(180%) brightness(1.04) !important;
+  border: 1px solid rgba(15, 23, 42, 0.16) !important;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.2) !important;
+  color: #0f172a !important;
+}
+
+:root:not(.gm-dark-mode) .dropdown-menu .dropdown-item {
+  color: #0f172a !important;
+}
+
+:root:not(.gm-dark-mode) .dropdown-menu .dropdown-item:hover,
+:root:not(.gm-dark-mode) .dropdown-menu .dropdown-item:focus {
+  background-color: rgba(15, 23, 42, 0.08) !important;
+}
+
+/* Modal & komponen kaca ringan */
+.modal-backdrop.show {
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+:root:not(.gm-dark-mode) .modal-backdrop.show {
+  background-color: rgba(15, 23, 42, 0.34) !important;
+}
+
+:root:not(.gm-dark-mode) .modal-content {
+  background: var(--gm-glass-elevated) !important;
+  border: 1px solid rgba(15, 23, 42, 0.16) !important;
+  color: #1e293b !important;
+}
+
+:root:not(.gm-dark-mode) .modal-header,
+:root:not(.gm-dark-mode) .modal-body,
+:root:not(.gm-dark-mode) .modal-footer,
+:root:not(.gm-dark-mode) .accordion-item,
+:root:not(.gm-dark-mode) .accordion-collapse,
+:root:not(.gm-dark-mode) .accordion-body {
+  background-color: transparent !important;
+  color: #1e293b !important;
+}
+
+/* Panduan Istilah (#modalKamusIstilah) — mode terang */
+:root:not(.gm-dark-mode) #modalKamusIstilah .list-group,
+:root:not(.gm-dark-mode) #modalKamusIstilah .list-group-flush,
+:root:not(.gm-dark-mode) #modalKamusIstilah .list-group-item {
+  --bs-list-group-bg: transparent !important;
+  --bs-list-group-border-color: rgba(15, 23, 42, 0.12) !important;
+  background-color: transparent !important;
+  border-color: rgba(15, 23, 42, 0.12) !important;
+  color: #0f172a !important;
+}
+
+:root:not(.gm-dark-mode) #modalKamusIstilah .list-group-item:hover {
+  background-color: rgba(255, 255, 255, 0.22) !important;
+}
+
+/* Panduan & Refleksi Harian — tabel & badge dalam modal mode terang */
+:root:not(.gm-dark-mode) .modal .table,
+:root:not(.gm-dark-mode) .modal .table > :not(caption) > * > * {
+  --bs-table-bg: transparent !important;
+  --bs-table-striped-bg: transparent !important;
+  background-color: transparent !important;
+  border-color: rgba(15, 23, 42, 0.14) !important;
+  color: #0f172a !important;
+}
+
+:root:not(.gm-dark-mode) .modal .table thead th {
+  background-color: rgba(148, 163, 184, 0.28) !important;
+  color: #0f172a !important;
+}
+
+:root:not(.gm-dark-mode) .modal .table tbody tr {
+  background-color: rgba(255, 255, 255, 0.28) !important;
+}
+
+:root:not(.gm-dark-mode) .modal .table tbody tr > td:first-child {
+  background-color: transparent !important;
+  color: #0f172a !important;
+  font-weight: 600;
+}
+
+:root:not(.gm-dark-mode) .modal .badge.bg-light,
+:root:not(.gm-dark-mode) .modal .badge.bg-white,
+:root:not(.gm-dark-mode) .modal .badge.text-dark {
+  background-color: rgba(255, 255, 255, 0.58) !important;
+  border: 1px solid rgba(15, 23, 42, 0.14) !important;
+  color: #334155 !important;
+}
+
+:root:not(.gm-dark-mode) .accordion-button.collapsed,
+:root:not(.gm-dark-mode) .btn-light,
+:root:not(.gm-dark-mode) .btn-outline-secondary,
+:root:not(.gm-dark-mode) .badge.bg-white,
+:root:not(.gm-dark-mode) .badge.bg-light,
+:root:not(.gm-dark-mode) .gm-bulan-btn,
+:root:not(.gm-dark-mode) .gm-bulan-panel,
+:root:not(.gm-dark-mode) .gm-tgl-btn:not(.active):not(.is-active),
+:root:not(.gm-dark-mode) .gm-ringkasan-pill,
+:root:not(.gm-dark-mode) .gm-hari-card,
+:root:not(.gm-dark-mode) .gm-tabel-wrap {
+  background-color: rgba(255, 255, 255, 0.36) !important;
+  border-color: rgba(15, 23, 42, 0.15) !important;
+  color: #0f172a !important;
+}
+
+/* Mode gelap */
+html.gm-dark-mode .dropdown-menu,
+:root.gm-dark-mode .dropdown-menu,
+[data-bs-theme="dark"] .dropdown-menu {
+  --bs-dropdown-bg: transparent !important;
+  --bs-dropdown-link-color: #e2e8f0 !important;
+  --bs-dropdown-link-hover-bg: rgba(255, 255, 255, 0.1) !important;
+  --bs-dropdown-link-hover-color: #ffffff !important;
+  --bs-dropdown-divider-bg: rgba(255, 255, 255, 0.14) !important;
+  background-color: rgba(15, 23, 42, 0.93) !important;
+  backdrop-filter: blur(36px) saturate(180%) brightness(1.04) !important;
+  -webkit-backdrop-filter: blur(36px) saturate(180%) brightness(1.04) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  box-shadow: 0 18px 40px rgba(2, 6, 23, 0.55) !important;
+  color: #f8fafc !important;
+}
+
+html.gm-dark-mode .dropdown-menu .dropdown-item,
+:root.gm-dark-mode .dropdown-menu .dropdown-item,
+[data-bs-theme="dark"] .dropdown-menu .dropdown-item {
+  color: #e2e8f0 !important;
+}
+
+html.gm-dark-mode .dropdown-menu .dropdown-item:hover,
+html.gm-dark-mode .dropdown-menu .dropdown-item:focus,
+:root.gm-dark-mode .dropdown-menu .dropdown-item:hover,
+:root.gm-dark-mode .dropdown-menu .dropdown-item:focus,
+[data-bs-theme="dark"] .dropdown-menu .dropdown-item:hover,
+[data-bs-theme="dark"] .dropdown-menu .dropdown-item:focus {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  color: #ffffff !important;
+}
+
+html.gm-dark-mode .dropdown-menu .text-dark,
+:root.gm-dark-mode .dropdown-menu .text-dark,
+[data-bs-theme="dark"] .dropdown-menu .text-dark {
+  color: #f8fafc !important;
+}
+
+html.gm-dark-mode .dropdown-menu .text-muted,
+:root.gm-dark-mode .dropdown-menu .text-muted,
+[data-bs-theme="dark"] .dropdown-menu .text-muted {
+  color: rgba(226, 232, 240, 0.72) !important;
+}
+
+html.gm-dark-mode .dropdown-menu .dropdown-divider,
+:root.gm-dark-mode .dropdown-menu .dropdown-divider,
+[data-bs-theme="dark"] .dropdown-menu .dropdown-divider {
+  border-top-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+html.gm-dark-mode .modal-content {
+  background: var(--gm-glass-elevated) !important;
+  border-color: var(--gm-glass-border) !important;
+  color: #f8fafc !important;
+}
+
+html.gm-dark-mode .form-control,
+html.gm-dark-mode .form-select,
+html.gm-dark-mode .input-group-text {
+  background-color: rgba(15, 23, 42, 0.52) !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+  color: #f8fafc !important;
+}

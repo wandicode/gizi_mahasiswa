@@ -1,6 +1,7 @@
 <?= $this->include('layout/header') ?>
 
 <link rel="stylesheet" href="<?= base_url('assets/css/kelompok.css') ?>?v=1.1">
+<link rel="stylesheet" href="<?= base_url('assets/css/glass_food_panel.css') ?>?v=1.0">
 
 <?php
 /** @var array $daftarMakanan */
