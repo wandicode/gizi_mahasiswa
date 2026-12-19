@@ -33,48 +33,130 @@
 
 .gm-bulan-panel {
   margin-top: 0.5rem;
-  padding: 0.95rem;
+  padding: 1rem;
   border-radius: 16px;
   border: 1px solid rgba(15, 23, 42, 0.13);
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.22);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
   backdrop-filter: blur(14px) saturate(150%);
   -webkit-backdrop-filter: blur(14px) saturate(150%);
+}
+
+/* Grid kalender Senin - Minggu */
+.gm-kalender {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.gm-kalender-dow {
+  text-align: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #475569;
+  padding: 0.35rem 0.25rem;
+}
+
+.gm-tgl-spacer {
+  min-height: 2.75rem;
+  border-radius: 12px;
+  background: transparent;
+}
+
+.gm-tgl-btn {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.35rem;
+  border-radius: 12px;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  font-weight: 700;
+  font-size: 0.92rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    transform 0.14s ease,
+    background-color 0.16s ease,
+    border-color 0.16s ease,
+    box-shadow 0.16s ease;
+}
+
+/* Tanggal ada data: hijau muda pudar & interaktif */
+.gm-tgl-btn.is-has-data {
+  background: rgba(22, 163, 74, 0.22);
+  border-color: rgba(21, 128, 61, 0.55);
+  color: #14532d;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.gm-tgl-btn.is-has-data:hover {
+  background: rgba(22, 163, 74, 0.34);
+  border-color: rgba(21, 128, 61, 0.78);
+  transform: translateY(-1px);
+}
+
+/* Tanggal dipilih / aktif */
+.gm-tgl-btn.is-has-data.active,
+.gm-tgl-btn.is-has-data.is-active,
+.gm-tgl-btn.is-has-data[aria-expanded="true"] {
+  background: #15803d;
+  border-color: #14532d;
+  color: #ffffff;
+  box-shadow: 0 6px 14px rgba(21, 128, 61, 0.28);
+}
+
+/* Tanggal kosong: abu-abu & non-interaktif */
+.gm-tgl-btn.is-empty,
+.gm-tgl-btn:disabled {
+  background: rgba(100, 116, 139, 0.16);
+  border-color: rgba(100, 116, 139, 0.32);
+  color: #64748b;
+  cursor: not-allowed;
+  opacity: 0.78;
+  transform: none;
+  box-shadow: none;
+}
+
+.gm-kalender-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 0.85rem;
+  font-size: 0.82rem;
+  color: #475569;
+}
+
+.gm-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-weight: 500;
+}
+
+.gm-legend-swatch {
+  width: 0.95rem;
+  height: 0.95rem;
+  border-radius: 5px;
+  display: inline-block;
+  border: 1px solid transparent;
+}
+
+.gm-legend-swatch.is-has-data {
+  background: rgba(22, 163, 74, 0.26);
+  border-color: rgba(21, 128, 61, 0.58);
+}
+
+.gm-legend-swatch.is-empty {
+  background: rgba(100, 116, 139, 0.24);
+  border-color: rgba(100, 116, 139, 0.4);
 }
 
 .gm-tgl-grid {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
-}
-
-.gm-tgl-btn {
-  min-width: 2.65rem;
-  height: 2.45rem;
-  padding: 0 0.65rem;
-  border-radius: 10px;
-  border: 1px solid rgba(15, 23, 42, 0.16);
-  background: rgba(255, 255, 255, 0.28);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
-  color: #0f172a;
-  font-weight: 600;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  transition:
-    transform 0.14s ease,
-    background-color 0.14s ease;
-}
-
-.gm-tgl-btn:hover {
-  background: rgba(255, 255, 255, 0.5);
-  transform: translateY(-1px);
-}
-
-.gm-tgl-btn.active,
-.gm-tgl-btn.is-active {
-  background: rgba(25, 135, 84, 0.88);
-  border-color: rgba(25, 135, 84, 0.95);
-  color: #ffffff;
 }
 
 .gm-ringkasan-bar {
@@ -97,6 +179,65 @@
   -webkit-backdrop-filter: blur(10px);
 }
 
+/* Menang melawan glass_components.css di mode terang */
+:root:not(.gm-dark-mode)
+  .gm-kalender
+  .gm-tgl-btn.is-has-data:not(.active):not(.is-active) {
+  background-color: rgba(22, 163, 74, 0.22) !important;
+  border-color: rgba(21, 128, 61, 0.55) !important;
+  color: #14532d !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7) !important;
+}
+
+:root:not(.gm-dark-mode)
+  .gm-kalender
+  .gm-tgl-btn.is-has-data:not(.active):not(.is-active):hover {
+  background-color: rgba(22, 163, 74, 0.34) !important;
+  border-color: rgba(21, 128, 61, 0.78) !important;
+}
+
+:root:not(.gm-dark-mode) .gm-kalender .gm-tgl-btn.is-has-data.active,
+:root:not(.gm-dark-mode) .gm-kalender .gm-tgl-btn.is-has-data.is-active,
+:root:not(.gm-dark-mode)
+  .gm-kalender
+  .gm-tgl-btn.is-has-data[aria-expanded="true"] {
+  background-color: #15803d !important;
+  border-color: #14532d !important;
+  color: #ffffff !important;
+  box-shadow: 0 6px 14px rgba(21, 128, 61, 0.28) !important;
+}
+
+:root:not(.gm-dark-mode) .gm-kalender .gm-tgl-btn.is-empty,
+:root:not(.gm-dark-mode) .gm-kalender .gm-tgl-btn:disabled {
+  background-color: rgba(100, 116, 139, 0.16) !important;
+  border-color: rgba(100, 116, 139, 0.32) !important;
+  color: #64748b !important;
+  opacity: 0.78 !important;
+}
+
+/* Responsif HP */
+@media (max-width: 576px) {
+  .gm-bulan-panel {
+    padding: 0.7rem;
+  }
+
+  .gm-kalender {
+    gap: 0.32rem;
+  }
+
+  .gm-kalender-dow {
+    font-size: 0.7rem;
+    padding: 0.25rem 0.1rem;
+  }
+
+  .gm-tgl-btn,
+  .gm-tgl-spacer {
+    min-height: 2.3rem;
+    border-radius: 9px;
+    font-size: 0.82rem;
+  }
+}
+
 /* Mode gelap */
 html.gm-dark-mode .gm-bulan-btn {
   background: rgba(15, 23, 42, 0.52);
@@ -115,10 +256,34 @@ html.gm-dark-mode .gm-bulan-panel {
   border-color: rgba(255, 255, 255, 0.14);
 }
 
-html.gm-dark-mode .gm-tgl-btn {
-  background: rgba(30, 41, 59, 0.55);
-  border-color: rgba(255, 255, 255, 0.16);
-  color: #f8fafc;
+html.gm-dark-mode .gm-kalender-dow,
+html.gm-dark-mode .gm-kalender-legend {
+  color: #cbd5e1;
+}
+
+html.gm-dark-mode .gm-tgl-btn.is-has-data {
+  background: rgba(34, 197, 94, 0.22);
+  border-color: rgba(74, 222, 128, 0.45);
+  color: #bbf7d0;
+}
+
+html.gm-dark-mode .gm-tgl-btn.is-has-data:hover {
+  background: rgba(34, 197, 94, 0.32);
+}
+
+html.gm-dark-mode .gm-tgl-btn.is-has-data.active,
+html.gm-dark-mode .gm-tgl-btn.is-has-data.is-active,
+html.gm-dark-mode .gm-tgl-btn.is-has-data[aria-expanded="true"] {
+  background: rgba(22, 163, 74, 0.9);
+  border-color: rgba(134, 239, 172, 0.75);
+  color: #ffffff;
+}
+
+html.gm-dark-mode .gm-tgl-btn.is-empty,
+html.gm-dark-mode .gm-tgl-btn:disabled {
+  background: rgba(51, 65, 85, 0.45);
+  border-color: rgba(148, 163, 184, 0.22);
+  color: #94a3b8;
 }
 
 html.gm-dark-mode .gm-ringkasan-pill {

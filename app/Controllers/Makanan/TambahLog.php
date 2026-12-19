@@ -34,14 +34,17 @@ class TambahLog extends BaseController
         }
 
         $logModel->insert([
-            'user_id'       => $userId,
-            'makanan_id'    => $id,
-            'jumlah_porsi'  => $jumlahPorsi,
-            'total_kalori'  => round((float) $item['kalori'] * $jumlahPorsi, 1),
-            'total_karbo'   => round((float) $item['karbo_g'] * $jumlahPorsi, 1),
-            'total_protein' => round((float) $item['protein_g'] * $jumlahPorsi, 1),
-            'total_lemak'   => round((float) $item['lemak_g'] * $jumlahPorsi, 1),
-            'tanggal'       => date('Y-m-d'),
+            'user_id'               => $userId,
+            'makanan_id'            => $id,
+            'nama_makanan_snapshot' => (string) $item['nama_makanan'],
+            'kelompok_snapshot'      => (string) ($item['kelompok'] ?? 'lauk'),
+            'porsi_label_snapshot'   => (string) ($item['porsi_label'] ?? ''),
+            'jumlah_porsi'          => $jumlahPorsi,
+            'total_kalori'          => round((float) $item['kalori'] * $jumlahPorsi, 1),
+            'total_karbo'           => round((float) $item['karbo_g'] * $jumlahPorsi, 1),
+            'total_protein'         => round((float) $item['protein_g'] * $jumlahPorsi, 1),
+            'total_lemak'           => round((float) $item['lemak_g'] * $jumlahPorsi, 1),
+            'tanggal'               => date('Y-m-d'),
         ]);
 
         $porsiTeks = rtrim(rtrim(number_format($jumlahPorsi, 2, '.', ''), '0'), '.');

@@ -43,12 +43,44 @@
       }
     }
 
+    function clearFieldValidity(input) {
+      input.setCustomValidity("");
+    }
+
+    form.querySelectorAll("input").forEach(function (input) {
+      input.addEventListener("input", function () {
+        clearFieldValidity(input);
+      });
+    });
+
     form.addEventListener("submit", async function (e) {
       if (isSubmitting) {
         e.preventDefault();
         return;
       }
+
+      if (formId === "gmRegisterForm") {
+        const pwd = form.querySelector('input[name="password"]');
+        const confirmPwd = form.querySelector(
+          'input[name="password_confirmation"]',
+        );
+        if (pwd && confirmPwd) {
+          clearFieldValidity(confirmPwd);
+          if (pwd.value.length < 6) {
+            pwd.setCustomValidity("Password minimal 6 karakter.");
+          } else {
+            pwd.setCustomValidity("");
+          }
+          if (pwd.value !== confirmPwd.value) {
+            confirmPwd.setCustomValidity(
+              "Konfirmasi password tidak sama dengan password.",
+            );
+          }
+        }
+      }
+
       if (!form.checkValidity()) {
+        form.reportValidity();
         return;
       }
 

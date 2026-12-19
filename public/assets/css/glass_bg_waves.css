@@ -1,0 +1,51 @@
+/* identitas/ format XML Namespace */
+:root {
+  --gm-bg-canvas: #dbe3ec;
+  --gm-bg-wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 900' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3CradialGradient id='bgGlow' cx='50%25' cy='48%25' r='70%25'%3E%3Cstop offset='0%25' stop-color='%23FFFFFF'/%3E%3Cstop offset='70%25' stop-color='%23F7F9FC'/%3E%3Cstop offset='100%25' stop-color='%23EEF3F9'/%3E%3C/radialGradient%3E%3ClinearGradient id='gradTopOuter' x1='0%25' y1='30%25' x2='100%25' y2='0%25'%3E%3Cstop offset='0%25' stop-color='%23E6F2FF' stop-opacity='0.75'/%3E%3Cstop offset='32%25' stop-color='%23BFDBFE' stop-opacity='0.6'/%3E%3Cstop offset='56%25' stop-color='%2399F6E4' stop-opacity='0.45'/%3E%3Cstop offset='82%25' stop-color='%23A7F3D0' stop-opacity='0.6'/%3E%3Cstop offset='100%25' stop-color='%23CCFBF1' stop-opacity='0.7'/%3E%3C/linearGradient%3E%3ClinearGradient id='gradTopMid' x1='0%25' y1='40%25' x2='100%25' y2='15%25'%3E%3Cstop offset='0%25' stop-color='%2393C5FD' stop-opacity='0.78'/%3E%3Cstop offset='34%25' stop-color='%2360A5FA' stop-opacity='0.72'/%3E%3Cstop offset='56%25' stop-color='%2338BDF8' stop-opacity='0.58'/%3E%3Cstop offset='78%25' stop-color='%236EE7B7' stop-opacity='0.75'/%3E%3Cstop offset='100%25' stop-color='%2399F6E4' stop-opacity='0.78'/%3E%3C/linearGradient%3E%3ClinearGradient id='gradTopInner' x1='0%25' y1='52%25' x2='100%25' y2='28%25'%3E%3Cstop offset='0%25' stop-color='%2360A5FA' stop-opacity='0.82'/%3E%3Cstop offset='30%25' stop-color='%233B82F6' stop-opacity='0.88'/%3E%3Cstop offset='54%25' stop-color='%230EA5E9' stop-opacity='0.75'/%3E%3Cstop offset='76%25' stop-color='%232DD4BF' stop-opacity='0.82'/%3E%3Cstop offset='100%25' stop-color='%2334D399' stop-opacity='0.78'/%3E%3C/linearGradient%3E%3ClinearGradient id='gradBottomOuter' x1='0%25' y1='88%25' x2='100%25' y2='90%25'%3E%3Cstop offset='0%25' stop-color='%23E6F2FF' stop-opacity='0.85'/%3E%3Cstop offset='32%25' stop-color='%2393C5FD' stop-opacity='0.55'/%3E%3Cstop offset='50%25' stop-color='%23BAE6FD' stop-opacity='0.45'/%3E%3Cstop offset='72%25' stop-color='%23FEF9C3' stop-opacity='0.85'/%3E%3Cstop offset='100%25' stop-color='%23FEF3C7' stop-opacity='0.75'/%3E%3C/linearGradient%3E%3ClinearGradient id='gradBottomMid' x1='0%25' y1='74%25' x2='100%25' y2='68%25'%3E%3Cstop offset='0%25' stop-color='%2360A5FA' stop-opacity='0.75'/%3E%3Cstop offset='30%25' stop-color='%233B82F6' stop-opacity='0.7'/%3E%3Cstop offset='52%25' stop-color='%232DD4BF' stop-opacity='0.6'/%3E%3Cstop offset='74%25' stop-color='%23FDE047' stop-opacity='0.82'/%3E%3Cstop offset='100%25' stop-color='%23FACC15' stop-opacity='0.88'/%3E%3C/linearGradient%3E%3ClinearGradient id='gradCoreRibbon' x1='0%25' y1='58%25' x2='100%25' y2='54%25'%3E%3Cstop offset='0%25' stop-color='%233B82F6' stop-opacity='0.88'/%3E%3Cstop offset='28%25' stop-color='%232563EB' stop-opacity='0.92'/%3E%3Cstop offset='48%25' stop-color='%230EA5E9' stop-opacity='0.88'/%3E%3Cstop offset='65%25' stop-color='%232DD4BF' stop-opacity='0.82'/%3E%3Cstop offset='85%25' stop-color='%23FCD34D' stop-opacity='0.85'/%3E%3Cstop offset='100%25' stop-color='%23FACC15' stop-opacity='0.9'/%3E%3C/linearGradient%3E%3ClinearGradient id='gradGoldOverlay' x1='38%25' y1='52%25' x2='100%25' y2='72%25'%3E%3Cstop offset='0%25' stop-color='%2334D399' stop-opacity='0.0'/%3E%3Cstop offset='28%25' stop-color='%23FDE047' stop-opacity='0.68'/%3E%3Cstop offset='70%25' stop-color='%23FCD34D' stop-opacity='0.85'/%3E%3Cstop offset='100%25' stop-color='%23FACC15' stop-opacity='0.88'/%3E%3C/linearGradient%3E%3CradialGradient id='centerGlow' cx='50%25' cy='48%25' r='22%25'%3E%3Cstop offset='0%25' stop-color='%2338BDF8' stop-opacity='0.28'/%3E%3Cstop offset='55%25' stop-color='%232DD4BF' stop-opacity='0.14'/%3E%3Cstop offset='100%25' stop-color='%23FFFFFF' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='1440' height='900' fill='url(%23bgGlow)'/%3E%3Cpath d='M-40,70 C240,85 450,350 700,365 C980,382 1140,25 1480,-25 L1480,310 C1150,295 960,445 700,432 C450,420 220,240 -40,295 Z' fill='url(%23gradTopOuter)'/%3E%3Cpath d='M-40,885 C260,840 460,515 710,490 C970,464 1140,815 1480,865 L1480,615 C1150,635 960,455 700,465 C440,475 230,650 -40,680 Z' fill='url(%23gradBottomOuter)'/%3E%3Cpath d='M-40,225 C250,230 460,415 710,405 C980,394 1150,145 1480,120 L1480,400 C1160,395 970,452 705,446 C445,440 220,460 -40,545 Z' fill='url(%23gradTopMid)'/%3E%3Cpath d='M-40,580 C240,555 470,445 720,455 C985,465 1170,635 1480,655 L1480,430 C1175,455 975,432 710,436 C450,440 210,360 -40,395 Z' fill='url(%23gradBottomMid)'/%3E%3Cpath d='M-40,340 C260,320 475,435 720,420 C990,404 1180,260 1480,275 L1480,425 C1170,420 970,455 710,448 C455,441 225,535 -40,595 Z' fill='url(%23gradTopInner)' opacity='0.88'/%3E%3Cpath d='M-40,465 C250,410 490,475 725,442 C970,408 1170,355 1480,390 L1480,490 C1165,480 965,445 715,462 C470,478 230,615 -40,655 Z' fill='url(%23gradCoreRibbon)' opacity='0.72'/%3E%3Cpath d='M560,460 C790,425 1030,520 1480,435 L1480,635 C1110,605 910,495 570,488 Z' fill='url(%23gradGoldOverlay)'/%3E%3Crect width='1440' height='900' fill='url(%23centerGlow)'/%3E%3C/svg%3E");
+}
+
+html.gm-dark-mode {
+  --gm-bg-canvas: #0b1220;
+  --gm-bg-wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 900' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3CradialGradient id='bgGlowDark' cx='50%25' cy='48%25' r='70%25'%3E%3Cstop offset='0%25' stop-color='%230D1B33'/%3E%3Cstop offset='70%25' stop-color='%23071122'/%3E%3Cstop offset='100%25' stop-color='%23040A14'/%3E%3C/radialGradient%3E%3ClinearGradient id='dTopOuter' x1='0%25' y1='30%25' x2='100%25' y2='0%25'%3E%3Cstop offset='0%25' stop-color='%231E3A8A' stop-opacity='0.55'/%3E%3Cstop offset='56%25' stop-color='%230F766E' stop-opacity='0.45'/%3E%3Cstop offset='100%25' stop-color='%23115E59' stop-opacity='0.55'/%3E%3C/linearGradient%3E%3ClinearGradient id='dTopMid' x1='0%25' y1='40%25' x2='100%25' y2='15%25'%3E%3Cstop offset='0%25' stop-color='%231D4ED8' stop-opacity='0.65'/%3E%3Cstop offset='56%25' stop-color='%230284C7' stop-opacity='0.58'/%3E%3Cstop offset='100%25' stop-color='%2310B981' stop-opacity='0.65'/%3E%3C/linearGradient%3E%3ClinearGradient id='dBottomMid' x1='0%25' y1='74%25' x2='100%25' y2='68%25'%3E%3Cstop offset='0%25' stop-color='%231E40AF' stop-opacity='0.65'/%3E%3Cstop offset='52%25' stop-color='%230D9488' stop-opacity='0.55'/%3E%3Cstop offset='100%25' stop-color='%23CA8A04' stop-opacity='0.72'/%3E%3C/linearGradient%3E%3ClinearGradient id='dCoreRibbon' x1='0%25' y1='58%25' x2='100%25' y2='54%25'%3E%3Cstop offset='0%25' stop-color='%232563EB' stop-opacity='0.78'/%3E%3Cstop offset='50%25' stop-color='%230EA5E9' stop-opacity='0.75'/%3E%3Cstop offset='100%25' stop-color='%23EAB308' stop-opacity='0.78'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1440' height='900' fill='url(%23bgGlowDark)'/%3E%3Cpath d='M-40,70 C240,85 450,350 700,365 C980,382 1140,25 1480,-25 L1480,310 C1150,295 960,445 700,432 C450,420 220,240 -40,295 Z' fill='url(%23dTopOuter)'/%3E%3Cpath d='M-40,885 C260,840 460,515 710,490 C970,464 1140,815 1480,865 L1480,615 C1150,635 960,455 700,465 C440,475 230,650 -40,680 Z' fill='%230F172A' fill-opacity='0.55'/%3E%3Cpath d='M-40,225 C250,230 460,415 710,405 C980,394 1150,145 1480,120 L1480,400 C1160,395 970,452 705,446 C445,440 220,460 -40,545 Z' fill='url(%23dTopMid)'/%3E%3Cpath d='M-40,580 C240,555 470,445 720,455 C985,465 1170,635 1480,655 L1480,430 C1175,455 975,432 710,436 C450,440 210,360 -40,395 Z' fill='url(%23dBottomMid)'/%3E%3Cpath d='M-40,465 C250,410 490,475 725,442 C970,408 1170,355 1480,390 L1480,490 C1165,480 965,445 715,462 C470,478 230,615 -40,655 Z' fill='url(%23dCoreRibbon)' opacity='0.75'/%3E%3C/svg%3E");
+}
+
+html:has(body:not(.gm-auth-body)) {
+  background: var(--gm-bg-canvas);
+  overscroll-behavior: none;
+  overflow-x: clip;
+}
+
+body:not(.gm-auth-body) {
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+  background: var(--gm-bg-canvas) !important;
+  background-attachment: scroll !important;
+  overscroll-behavior: none;
+  overflow-x: clip;
+}
+
+body:not(.gm-auth-body)::before {
+  content: "";
+  position: fixed;
+  top: -20svh;
+  left: -6%;
+  right: -6%;
+  bottom: -20svh;
+  width: auto;
+  height: auto;
+  z-index: 0;
+  pointer-events: none;
+  background-color: var(--gm-bg-canvas);
+  background-image: var(--gm-bg-wave);
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+}
+
+.gm-shell {
+  position: relative;
+  z-index: 1;
+}

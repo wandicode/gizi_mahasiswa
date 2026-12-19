@@ -1,0 +1,50 @@
+/* Latar gelombang auth + vignette light/dark (mengambil variabel dari glass_bg_waves.css) */
+html:has(body.gm-auth-body),
+body.gm-auth-body {
+  height: 100dvh;
+  min-height: 100dvh;
+  max-height: 100dvh;
+  margin: 0;
+  overflow: hidden !important;
+  overscroll-behavior: none !important;
+}
+
+body.gm-auth-body {
+  position: relative;
+  isolation: isolate;
+  background: var(--gm-bg-canvas) !important;
+  background-attachment: scroll !important;
+}
+
+body.gm-auth-body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: var(--gm-bg-wave) center / cover no-repeat;
+}
+
+/* Vignette tipis khusus halaman auth agar teks & kapsul tetap terbaca di atas gelombang terang */
+body.gm-auth-body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at 50% 48%,
+    rgba(15, 23, 42, 0.34) 0%,
+    rgba(15, 23, 42, 0.16) 62%,
+    rgba(15, 23, 42, 0.28) 100%
+  );
+}
+
+html.gm-dark-mode body.gm-auth-body::after {
+  background: radial-gradient(
+    circle at 50% 48%,
+    rgba(2, 6, 23, 0.45) 0%,
+    rgba(2, 6, 23, 0.25) 65%,
+    rgba(2, 6, 23, 0.4) 100%
+  );
+}

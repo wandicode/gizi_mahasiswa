@@ -11,6 +11,7 @@ $routes->get('register', 'Auth::register');
 $routes->post('register', 'Auth::prosesRegister');
 $routes->get('auth/register', 'Auth::register');
 $routes->post('auth/register', 'Auth::prosesRegister');
+$routes->post('auth/check-nim', 'Auth::checkNim');
 
 // LOGOUT
 $routes->get('logout', 'Auth::logout');

@@ -10,9 +10,17 @@ class LogMakananModel extends Model
     protected $primaryKey    = 'id';
     protected $returnType    = 'array';
     protected $allowedFields = [
-        'user_id', 'makanan_id', 'jumlah_porsi',
-        'total_kalori', 'total_karbo', 'total_protein',
-        'total_lemak', 'tanggal'
+        'user_id',
+        'makanan_id',
+        'nama_makanan_snapshot',
+        'kelompok_snapshot',
+        'porsi_label_snapshot',
+        'jumlah_porsi',
+        'total_kalori',
+        'total_karbo',
+        'total_protein',
+        'total_lemak',
+        'tanggal',
     ];
 
     public function getRekapHarian(int $userId, string $tanggal): array
@@ -34,15 +42,15 @@ class LogMakananModel extends Model
     {
         return $this->select('
                 log_makanan.id,
-                makanan_tkpi.nama_makanan,
-                makanan_tkpi.porsi_label,
+                COALESCE(NULLIF(log_makanan.nama_makanan_snapshot, \'\'), makanan_tkpi.nama_makanan, \'Makanan terhapus\') AS nama_makanan,
+                COALESCE(NULLIF(log_makanan.porsi_label_snapshot, \'\'), makanan_tkpi.porsi_label, \'\') AS porsi_label,
                 log_makanan.jumlah_porsi,
                 log_makanan.total_kalori,
                 log_makanan.total_karbo,
                 log_makanan.total_protein,
                 log_makanan.total_lemak
             ')
-            ->join('makanan_tkpi', 'makanan_tkpi.id = log_makanan.makanan_id')
+            ->join('makanan_tkpi', 'makanan_tkpi.id = log_makanan.makanan_id', 'left')
             ->where('log_makanan.user_id', $userId)
             ->where('log_makanan.tanggal', $tanggal)
             ->orderBy('log_makanan.id', 'DESC')

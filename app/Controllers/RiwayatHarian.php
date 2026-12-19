@@ -35,11 +35,11 @@ class RiwayatHarian extends BaseController
                 log_makanan.total_karbo,
                 log_makanan.total_protein,
                 log_makanan.total_lemak,
-                makanan_tkpi.nama_makanan,
-                makanan_tkpi.porsi_label,
-                makanan_tkpi.kelompok
+                COALESCE(NULLIF(log_makanan.nama_makanan_snapshot, \'\'), makanan_tkpi.nama_makanan, \'Makanan terhapus\') AS nama_makanan,
+                COALESCE(NULLIF(log_makanan.porsi_label_snapshot, \'\'), makanan_tkpi.porsi_label, \'\') AS porsi_label,
+                COALESCE(NULLIF(log_makanan.kelompok_snapshot, \'\'), makanan_tkpi.kelompok, \'lauk\') AS kelompok
             ')
-            ->join('makanan_tkpi', 'makanan_tkpi.id = log_makanan.makanan_id')
+            ->join('makanan_tkpi', 'makanan_tkpi.id = log_makanan.makanan_id', 'left')
             ->where('log_makanan.user_id', $userId)
             ->orderBy('log_makanan.tanggal', 'DESC')
             ->orderBy('log_makanan.id', 'ASC')
@@ -65,12 +65,28 @@ class RiwayatHarian extends BaseController
 
             $tgl = (string) $r['tanggal'];
             $ts  = strtotime($tgl);
-            $kb  = date('Y-m', $ts);
+            if ($ts === false) {
+                continue;
+            }
+
+            $tahun      = (int) date('Y', $ts);
+            $bulanAngka = (int) date('n', $ts);
+            $kb         = sprintf('%04d-%02d', $tahun, $bulanAngka);
 
             if (!isset($bulanList[$kb])) {
+                $awalBulanTs = mktime(0, 0, 0, $bulanAngka, 1, $tahun);
+                $jumlahHari  = (int) date('t', $awalBulanTs);
+                // 1 = Senin ... 7 = Minggu
+                $offsetSenin = ((int) date('N', $awalBulanTs)) - 1;
+
                 $bulanList[$kb] = [
-                    'label' => $namaBulan[(int) date('n', $ts)] . ' ' . date('Y', $ts),
-                    'hari'  => [],
+                    'key'          => $kb,
+                    'tahun'        => $tahun,
+                    'bulan'        => $bulanAngka,
+                    'label'        => $namaBulan[$bulanAngka] . ' ' . $tahun,
+                    'jumlah_hari'  => $jumlahHari,
+                    'offset_senin' => $offsetSenin,
+                    'hari'         => [],
                 ];
             }
 
@@ -78,7 +94,7 @@ class RiwayatHarian extends BaseController
                 $bulanList[$kb]['hari'][$tgl] = [
                     'tanggal' => $tgl,
                     'hari'    => (int) date('j', $ts),
-                    'label'   => (int) date('j', $ts) . ' ' . $namaBulan[(int) date('n', $ts)] . ' ' . date('Y', $ts),
+                    'label'   => (int) date('j', $ts) . ' ' . $namaBulan[$bulanAngka] . ' ' . $tahun,
                     'logs'    => [],
                     'kal'     => 0.0,
                     'karbo'   => 0.0,
@@ -93,6 +109,8 @@ class RiwayatHarian extends BaseController
             $bulanList[$kb]['hari'][$tgl]['protein'] += (float) $r['total_protein'];
             $bulanList[$kb]['hari'][$tgl]['lemak']   += (float) $r['total_lemak'];
         }
+
+        krsort($bulanList);
 
         foreach ($bulanList as &$bulan) {
             ksort($bulan['hari']);
@@ -112,9 +130,14 @@ class RiwayatHarian extends BaseController
             return redirect()->to(base_url('login'));
         }
 
-        $logModel   = new LogMakananModel();
-        $userId     = (int) session()->get('user_id');
         $tglDecoded = urldecode($tanggal);
+        if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $tglDecoded)) {
+            session()->setFlashdata('pesan', 'Format tanggal tidak valid.');
+            return redirect()->to(base_url('riwayat-harian'));
+        }
+
+        $logModel = new LogMakananModel();
+        $userId   = (int) session()->get('user_id');
 
         $logModel
             ->where('user_id', $userId)

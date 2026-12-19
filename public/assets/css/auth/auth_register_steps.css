@@ -1,0 +1,67 @@
+/* Panel multi-step & kontrol navigasi register */
+.gm-step-panel {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.gm-next-btn,
+.gm-back-btn {
+  height: 40px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.88rem;
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    transform 0.18s ease,
+    opacity 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.gm-next-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none !important;
+}
+
+.gm-step-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.gm-back-btn {
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  background: rgba(15, 23, 42, 0.45);
+  color: #ffffff;
+}
+
+.gm-step-actions .gm-submit-pill {
+  flex: 1 1 auto;
+  max-width: 210px;
+  width: auto !important;
+  min-width: 0;
+  height: 40px;
+  margin-top: 0;
+}
+
+body.gm-auth-body .gm-next-btn {
+  height: 40px;
+  padding: 0 18px;
+  font-size: 0.88rem;
+  background: linear-gradient(135deg, #3b82f6, #2563eb) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.32) !important;
+  border-radius: 999px !important;
+  box-shadow: 0 10px 22px rgba(37, 99, 235, 0.36) !important;
+}

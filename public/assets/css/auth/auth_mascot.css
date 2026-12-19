@@ -1,11 +1,4 @@
 /* MASKOT DI HALAMAN LOGIN & REGISTER */
-.gm-auth-mascot-wrap {
-  margin-bottom: 6px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
 .gm-auth-mascot-wrap .gm-mascot-box,
 .gm-auth-mascot-wrap .gm-mascot-box.is-in-chart {
   position: relative !important;

@@ -28,6 +28,7 @@ $gmAssetVer = static function (string $relativePath, string $fallback = '1.0'): 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="<?= base_url('assets/css/custom.css') ?>?v=<?= esc($gmAssetVer('assets/css/custom.css', '2.1')) ?>" rel="stylesheet">
     <link href="<?= base_url('assets/css/theme_mode.css') ?>?v=<?= esc($gmAssetVer('assets/css/theme_mode.css', '1.2')) ?>" rel="stylesheet">
+    <link href="<?= base_url('assets/css/glass_bg_waves.css') ?>?v=<?= esc($gmAssetVer('assets/css/glass_bg_waves.css', '1.0')) ?>" rel="stylesheet">
     <link href="<?= base_url('assets/css/glass_theme.css') ?>?v=<?= esc($gmAssetVer('assets/css/glass_theme.css', '1.4')) ?>" rel="stylesheet">
     <link href="<?= base_url('assets/css/glass_components.css') ?>?v=<?= esc($gmAssetVer('assets/css/glass_components.css', '1.0')) ?>" rel="stylesheet">
     <link href="<?= base_url('assets/css/toast.css') ?>?v=<?= esc($gmAssetVer('assets/css/toast.css', '1.0')) ?>" rel="stylesheet">

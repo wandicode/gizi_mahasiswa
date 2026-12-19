@@ -3,6 +3,7 @@
 namespace App\Controllers;
 
 use App\Models\UserModel;
+use CodeIgniter\HTTP\ResponseInterface;
 
 class Auth extends BaseController
 {
@@ -13,7 +14,7 @@ class Auth extends BaseController
         }
 
         return view('auth/login', [
-            'title' => 'Masuk Mahasiswa - GiziMahasiswa',
+            'title' => 'Masuk - GiziMahasiswa',
             'error' => session()->getFlashdata('error'),
             'pesan' => session()->getFlashdata('pesan'),
         ]);
@@ -21,36 +22,28 @@ class Auth extends BaseController
 
     public function login()
     {
-        $nama = trim((string) $this->request->getPost('nama'));
-        $nim  = trim((string) $this->request->getPost('nim'));
+        $nim      = trim((string) $this->request->getPost('nim'));
+        $password = (string) $this->request->getPost('password');
 
-        if ($nama === '' || $nim === '') {
-            session()->setFlashdata('error', 'Nama dan NIM wajib diisi.');
-            return redirect()->to(base_url('login'));
+        if ($nim === '' || $password === '') {
+            return redirect()->back()->withInput()->with('error', 'NIM dan password wajib diisi.');
         }
 
         $userModel = new UserModel();
         $user      = $userModel->where('nim', $nim)->first();
 
-        if (!$user) {
-            session()->setFlashdata('error', 'Akun dengan NIM tersebut belum terdaftar. Silakan klik Buat Akun terlebih dahulu.');
-            return redirect()->to(base_url('login'));
-        }
-
-        if (mb_strtolower(trim((string) $user['nama'])) !== mb_strtolower($nama)) {
-            session()->setFlashdata('error', 'Nama tidak sesuai dengan NIM yang terdaftar. Periksa kembali Nama dan NIM Anda.');
-            return redirect()->to(base_url('login'));
+        if (! $user || ! password_verify($password, (string) ($user['password'] ?? ''))) {
+            return redirect()->back()->withInput()->with('error', 'NIM atau password salah.');
         }
 
         session()->set([
-            'user_id'    => (int) $user['id'],
-            'nama'       => $user['nama'],
-            'nim'        => $user['nim'],
             'isLoggedIn' => true,
+            'user_id'    => $user['id'] ?? null,
+            'nim'        => $user['nim'] ?? $nim,
+            'nama'       => $user['nama'] ?? '',
         ]);
 
-        session()->setFlashdata('pesan', "Selamat datang, {$user['nama']} ({$user['nim']})!");
-        return redirect()->to(base_url('/'));
+        return redirect()->to(base_url('/'))->with('pesan', 'Berhasil masuk.');
     }
 
     public function register()
@@ -60,54 +53,82 @@ class Auth extends BaseController
         }
 
         return view('auth/register', [
-            'title'  => 'Buat Akun Mahasiswa - GiziMahasiswa',
-            'errors' => session()->getFlashdata('errors') ?? [],
+            'title' => 'Buat Akun - GiziMahasiswa',
+            'error' => session()->getFlashdata('error'),
         ]);
     }
 
-
-// PROSES REGISTER
     public function prosesRegister()
     {
-        $rules = [
-            'nama' => 'required|min_length[2]|max_length[100]',
-            'nim'  => 'required|min_length[3]|max_length[30]|is_unique[users.nim]',
-        ];
+        $nama     = trim((string) $this->request->getPost('nama'));
+        $nim      = trim((string) $this->request->getPost('nim'));
+        $password = (string) $this->request->getPost('password');
+        $confirm  = (string) $this->request->getPost('password_confirmation');
 
-        $messages = [
-            'nama' => [
-                'required'   => 'Nama wajib diisi.',
-                'min_length' => 'Nama minimal 2 karakter.',
-            ],
-            'nim' => [
-                'required'  => 'NIM wajib diisi.',
-                'is_unique' => 'NIM ini sudah terdaftar. Silakan masuk menggunakan Nama dan NIM Anda.',
-            ],
-        ];
-
-        if (!$this->validate($rules, $messages)) {
-            return redirect()->to(base_url('register'))
-                ->withInput()
-                ->with('errors', $this->validator->getErrors());
+        if (mb_strlen($nama) < 2) {
+            return redirect()->back()->withInput()->with('error', 'Nama minimal 2 karakter.');
         }
 
-        $nama = trim((string) $this->request->getPost('nama'));
-        $nim  = trim((string) $this->request->getPost('nim'));
+        if (mb_strlen($nim) < 4) {
+            return redirect()->back()->withInput()->with('error', 'NIM minimal 4 karakter.');
+        }
+
+        if (mb_strlen($password) < 6) {
+            return redirect()->back()->withInput()->with('error', 'Password minimal 6 karakter.');
+        }
+
+        if ($password !== $confirm) {
+            return redirect()->back()->withInput()->with('error', 'Konfirmasi password tidak cocok.');
+        }
 
         $userModel = new UserModel();
+        if ($userModel->where('nim', $nim)->first() !== null) {
+            return redirect()->back()->withInput()->with('error', 'NIM sudah terdaftar.');
+        }
+
         $userModel->insert([
             'nama'     => $nama,
             'nim'      => $nim,
-            'password' => password_hash($nim, PASSWORD_DEFAULT),
+            'password' => password_hash($password, PASSWORD_DEFAULT),
         ]);
 
-        session()->setFlashdata('pesan', 'Akun berhasil dibuat! Silakan masuk menggunakan Nama dan NIM.');
-        return redirect()->to(base_url('login'));
+        return redirect()->to(base_url('login'))->with('pesan', 'Akun berhasil dibuat. Silakan masuk.');
+    }
+
+    public function checkNim(): ResponseInterface
+    {
+        if (! $this->request->isAJAX()) {
+            return $this->response->setStatusCode(403)->setJSON([
+                'available' => false,
+                'message'   => 'Permintaan tidak valid.',
+                'csrfHash'  => csrf_hash(),
+            ]);
+        }
+
+        $nim = trim((string) $this->request->getPost('nim'));
+
+        if (mb_strlen($nim) < 4) {
+            return $this->response->setJSON([
+                'available' => false,
+                'message'   => 'NIM minimal 4 karakter.',
+                'csrfHash'  => csrf_hash(),
+            ]);
+        }
+
+        $userModel = new UserModel();
+        $exists    = $userModel->where('nim', $nim)->first() !== null;
+
+        return $this->response->setJSON([
+            'available' => ! $exists,
+            'message'   => $exists ? 'NIM sudah terdaftar.' : 'NIM tersedia.',
+            'csrfHash'  => csrf_hash(),
+        ]);
     }
 
     public function logout()
     {
         session()->destroy();
-        return redirect()->to(base_url('login'));
+
+        return redirect()->to(base_url('login'))->with('pesan', 'Kamu sudah keluar.');
     }
 }

@@ -8,7 +8,7 @@
 $hapusUrl = base_url('riwayat-harian/hapus/' . urlencode((string) $tgl));
 ?>
 
-<div class="gm-hari-panel" id="hari-<?= esc($tgl) ?>" hidden>
+<div class="gm-hari-panel" id="hari-<?= esc($tgl) ?>" data-tanggal="<?= esc($tgl) ?>" hidden>
     <h6 class="gm-hari-judul"><?= esc($hari['label'] ?? '') ?></h6>
 
     <div class="gm-modern-table-wrap">

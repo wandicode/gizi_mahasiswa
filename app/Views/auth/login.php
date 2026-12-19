@@ -1,22 +1,20 @@
-<?php $hasSuccess = !empty($pesan); ?>
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= esc($title ?? 'Masuk - GiziMahasiswa') ?></title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="<?= base_url('assets/css/mascot.css') ?>">
-    <link rel="stylesheet" href="<?= base_url('assets/css/auth_blob.css') ?>?v=morph5">
-    <link rel="stylesheet" href="<?= base_url('assets/css/auth_mascot.css') ?>">
-    <link rel="stylesheet" href="<?= base_url('assets/css/auth_glass.css') ?>?v=<?= @filemtime(FCPATH . 'assets/css/auth_glass.css') ?>">
-</head>
+<?php
+$hasSuccess   = !empty($pesan);
+$authCssFiles = [
+    'assets/css/mascot.css',
+    'assets/css/glass_bg_waves.css',
+    'assets/css/auth/auth_blob.css',
+    'assets/css/auth/auth_morph_btn.css',
+    'assets/css/auth/auth_mascot.css',
+    'assets/css/auth/auth_bg_overlay.css',
+    'assets/css/auth/auth_glass_surface.css',
+];
+?>
+<?= view('auth/partials/head', [
+    'title'        => $title ?? 'Masuk - GiziMahasiswa',
+    'authCssFiles' => $authCssFiles,
+]) ?>
 <body class="gm-auth-body">
-    <div class="gm-auth-bg" aria-hidden="true">
-        <span class="gm-bg-orb gm-bg-orb--top"></span>
-        <span class="gm-bg-orb gm-bg-orb--bottom"></span>
-    </div>
-
     <main class="gm-auth-container">
         <section class="gm-blob-stage" aria-label="Form Masuk GiziMahasiswa">
             <div class="gm-blob-layer gm-blob-layer--back" aria-hidden="true"></div>
@@ -27,13 +25,13 @@
                     <?= view('dashboard/partials/mascot_chart', [
                         'mascotId'     => 'auth_login',
                         'mascotAria'   => 'Maskot GiziMahasiswa',
-                        'mascotBubble' => 'Selamat datang! Isi Nama & NIM dulu ya 👋',
+                        'mascotBubble' => 'Selamat datang! Isi NIM & password dulu ya 👋',
                     ]) ?>
                 </div>
 
                 <h1 class="gm-auth-heading">Masuk</h1>
                 <p class="gm-auth-brand">GiziMahasiswa</p>
-                <p class="gm-auth-desc">Masuk menggunakan <strong>Nama</strong> dan <strong>NIM</strong></p>
+                <p class="gm-auth-desc">Masuk menggunakan <strong>NIM</strong> dan <strong>Password</strong></p>
 
                 <?php if (!empty($error)): ?>
                     <div class="gm-auth-alert gm-auth-alert--danger" role="alert">
@@ -50,48 +48,24 @@
                 <form method="post" action="<?= base_url('auth/login') ?>" class="gm-auth-form" id="gmLoginForm">
                     <?= csrf_field() ?>
 
-                    <div class="gm-field-row">
-                        <label for="nama" class="gm-icon-badge" aria-label="Nama">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <circle cx="12" cy="8" r="4"></circle>
-                                <path d="M5 20c0-3.2 3.1-5.5 7-5.5s7 2.3 7 5.5"></path>
-                            </svg>
-                        </label>
-                        <div class="gm-pill-wrap">
-                            <input
-                                type="text"
-                                id="nama"
-                                name="nama"
-                                class="gm-pill-input"
-                                placeholder="Masukkan nama lengkap"
-                                value="<?= old('nama') ?>"
-                                required
-                                autofocus
-                            >
-                        </div>
-                    </div>
+                    <?= view('auth/partials/field_row', [
+                        'id'           => 'nim',
+                        'label'        => 'NIM',
+                        'placeholder'  => 'Masukkan NIM',
+                        'value'        => old('nim'),
+                        'autocomplete' => 'username',
+                        'autofocus'    => true,
+                        'icon'         => '<rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="8.5" cy="12" r="2"></circle><path d="M13 10h5M13 14h4"></path>',
+                    ]) ?>
 
-                    <div class="gm-field-row">
-                        <label for="nim" class="gm-icon-badge" aria-label="NIM">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <rect x="3" y="5" width="18" height="14" rx="2"></rect>
-                                <circle cx="8.5" cy="12" r="2"></circle>
-                                <path d="M13 10h5"></path>
-                                <path d="M13 14h4"></path>
-                            </svg>
-                        </label>
-                        <div class="gm-pill-wrap">
-                            <input
-                                type="text"
-                                id="nim"
-                                name="nim"
-                                class="gm-pill-input"
-                                placeholder="Masukkan NIM"
-                                value="<?= old('nim') ?>"
-                                required
-                            >
-                        </div>
-                    </div>
+                    <?= view('auth/partials/field_row', [
+                        'id'           => 'password',
+                        'type'         => 'password',
+                        'label'        => 'Password',
+                        'placeholder'  => 'Masukkan password',
+                        'autocomplete' => 'current-password',
+                        'icon'         => '<rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path>',
+                    ]) ?>
 
                     <button type="submit"
                             class="gm-submit-pill gm-morph-btn <?= $hasSuccess ? 'is-success' : '' ?>"
@@ -115,8 +89,18 @@
         </section>
     </main>
 
-    <!-- Aksi maskot & animasi tombol auth -->
     <script src="<?= base_url('assets/js/mascot.js') ?>"></script>
-    <script src="<?= base_url('assets/js/auth_morph.js') ?>?v=1.0"></script>
+    <script src="<?= base_url('assets/js/auth_morph.js') ?>?v=1.1"></script>
+    <script>
+        document.addEventListener('click', (e) => {
+            const btn = e.target.closest('.gm-toggle-pass');
+            if (!btn) return;
+            const input = document.getElementById(btn.dataset.target);
+            if (!input) return;
+            const show = input.type === 'password';
+            input.type = show ? 'text' : 'password';
+            btn.setAttribute('aria-pressed', show ? 'true' : 'false');
+        });
+    </script>
 </body>
 </html>

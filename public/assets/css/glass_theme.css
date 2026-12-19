@@ -1,21 +1,4 @@
 :root {
-  --gm-bg-canvas:
-    radial-gradient(
-      circle at 12% 16%,
-      rgba(37, 99, 235, 0.24),
-      transparent 44%
-    ),
-    radial-gradient(
-      circle at 86% 18%,
-      rgba(13, 148, 136, 0.2),
-      transparent 46%
-    ),
-    radial-gradient(
-      circle at 72% 85%,
-      rgba(124, 58, 237, 0.14),
-      transparent 48%
-    ),
-    linear-gradient(155deg, #cbd5e1 0%, #bfccdc 52%, #b4c3d6 100%);
   --gm-glass-bg: rgba(241, 245, 249, 0.42);
   --gm-glass-elevated: rgba(226, 232, 240, 0.68);
   --gm-glass-shell: rgba(203, 213, 225, 0.52);
@@ -26,19 +9,6 @@
 }
 
 html.gm-dark-mode {
-  --gm-bg-canvas:
-    radial-gradient(
-      circle at 14% 16%,
-      rgba(59, 130, 246, 0.34),
-      transparent 46%
-    ),
-    radial-gradient(
-      circle at 86% 22%,
-      rgba(16, 185, 129, 0.22),
-      transparent 46%
-    ),
-    radial-gradient(circle at 60% 90%, rgba(239, 68, 68, 0.2), transparent 50%),
-    linear-gradient(160deg, #070c16 0%, #0d1526 55%, #111c33 100%);
   --gm-glass-bg: rgba(15, 23, 42, 0.46);
   --gm-glass-elevated: rgba(30, 41, 59, 0.56);
   --gm-glass-shell: rgba(10, 16, 30, 0.56);
@@ -52,11 +22,6 @@ html,
 body {
   min-height: 100%;
   margin-top: 0 !important;
-}
-
-body:not(.gm-auth-body) {
-  background: var(--gm-bg-canvas) !important;
-  background-attachment: fixed !important;
 }
 
 .gm-shell,
@@ -158,4 +123,32 @@ html.gm-dark-mode .dropdown-menu {
   body:not(.gm-auth-body) {
     background-attachment: scroll !important;
   }
+}
+
+/* Mode gelap: perjelas tombol bantuan (?) */
+html.gm-dark-mode .gm-help-btn,
+html.gm-dark-mode button[aria-label*="bantuan" i],
+html.gm-dark-mode button[aria-label*="help" i],
+html.gm-dark-mode button[title*="bantuan" i],
+html.gm-dark-mode button[title*="help" i],
+html.gm-dark-mode .btn-outline-secondary.rounded-circle,
+html.gm-dark-mode .btn-light.rounded-circle {
+  background: rgba(30, 41, 59, 0.85) !important;
+  color: #f8fafc !important;
+  border: 1px solid rgba(255, 255, 255, 0.34) !important;
+  box-shadow:
+    0 6px 16px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+}
+
+html.gm-dark-mode .gm-help-btn:hover,
+html.gm-dark-mode button[aria-label*="bantuan" i]:hover,
+html.gm-dark-mode button[aria-label*="help" i]:hover,
+html.gm-dark-mode button[title*="bantuan" i]:hover,
+html.gm-dark-mode button[title*="help" i]:hover,
+html.gm-dark-mode .btn-outline-secondary.rounded-circle:hover,
+html.gm-dark-mode .btn-light.rounded-circle:hover {
+  background: rgba(51, 65, 85, 0.95) !important;
+  color: #ffffff !important;
+  border-color: rgba(125, 211, 252, 0.65) !important;
 }
