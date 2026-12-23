@@ -45,7 +45,7 @@ $authCssFiles = [
                     </div>
                 <?php endif; ?>
 
-                <form method="post" action="<?= base_url('auth/login') ?>" class="gm-auth-form" id="gmLoginForm">
+                <form method="post" action="<?= base_url('auth/login') ?>" class="gm-auth-form" id="gmLoginForm" autocomplete="off">
                     <?= csrf_field() ?>
 
                     <?= view('auth/partials/field_row', [
@@ -53,7 +53,7 @@ $authCssFiles = [
                         'label'        => 'NIM',
                         'placeholder'  => 'Masukkan NIM',
                         'value'        => old('nim'),
-                        'autocomplete' => 'username',
+                        'autocomplete' => 'off',
                         'autofocus'    => true,
                         'icon'         => '<rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="8.5" cy="12" r="2"></circle><path d="M13 10h5M13 14h4"></path>',
                     ]) ?>
@@ -63,7 +63,7 @@ $authCssFiles = [
                         'type'         => 'password',
                         'label'        => 'Password',
                         'placeholder'  => 'Masukkan password',
-                        'autocomplete' => 'current-password',
+                        'autocomplete' => 'off',
                         'icon'         => '<rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path>',
                     ]) ?>
 

@@ -18,7 +18,7 @@ class App extends BaseConfig
      */
     // http://30.40.346.60:8080/
     // http://localhost:8080/
-    public string $baseURL = 'http://10.217.58.70:8080/';
+    public string $baseURL = 'http://gizi-ci4.test/';
 
     /**
      * Allowed Hostnames in the Site URL other than the hostname in the baseURL.

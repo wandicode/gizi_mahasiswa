@@ -35,6 +35,30 @@
 
     let isSubmitting = false;
 
+    function showErrorAlert(message) {
+      let alertEl = form.parentElement
+        ? form.parentElement.querySelector(".gm-auth-alert--danger")
+        : null;
+
+      if (!alertEl) {
+        alertEl = document.createElement("div");
+        alertEl.className = "gm-auth-alert gm-auth-alert--danger";
+        alertEl.setAttribute("role", "alert");
+        form.parentElement.insertBefore(alertEl, form);
+      }
+
+      alertEl.textContent = message;
+    }
+
+    function clearErrorAlert() {
+      const alertEl = form.parentElement
+        ? form.parentElement.querySelector(".gm-auth-alert--danger")
+        : null;
+      if (alertEl && alertEl.dataset.clientAlert === "1") {
+        alertEl.remove();
+      }
+    }
+
     function resetButton() {
       isSubmitting = false;
       btn.classList.remove("is-loading", "is-success");
@@ -86,11 +110,16 @@
 
       e.preventDefault();
       isSubmitting = true;
+      clearErrorAlert();
 
       btn.classList.remove("is-success");
       btn.classList.add("is-loading");
 
       const startTime = Date.now();
+      const controller = new AbortController();
+      const timeoutId = setTimeout(function () {
+        controller.abort();
+      }, 15000);
 
       try {
         const formData = new FormData(form);
@@ -98,10 +127,13 @@
           method: "POST",
           body: formData,
           credentials: "same-origin",
+          signal: controller.signal,
           headers: {
             "X-Requested-With": "XMLHttpRequest",
           },
         });
+
+        clearTimeout(timeoutId);
 
         const htmlText = await response.text();
         const elapsed = Date.now() - startTime;
@@ -113,13 +145,22 @@
 
         const parser = new DOMParser();
         const doc = parser.parseFromString(htmlText, "text/html");
-        const hasErrorAlert = !!doc.querySelector(".gm-auth-alert--danger");
+        const serverAlert = doc.querySelector(".gm-auth-alert--danger");
         const stillOnSameForm = !!doc.getElementById(formId);
 
-        if (!response.ok || hasErrorAlert || stillOnSameForm) {
-          document.open();
-          document.write(htmlText);
-          document.close();
+        if (!response.ok || serverAlert || stillOnSameForm) {
+          const newCsrf = doc.querySelector('input[name^="csrf"]');
+          const currentCsrf = form.querySelector('input[name^="csrf"]');
+          if (newCsrf && currentCsrf) {
+            currentCsrf.value = newCsrf.value;
+          }
+
+          resetButton();
+          showErrorAlert(
+            serverAlert
+              ? serverAlert.textContent.trim()
+              : "Login gagal diproses. Periksa kembali NIM dan password.",
+          );
           return;
         }
 
@@ -143,8 +184,18 @@
           window.location.href = redirectTarget;
         }, redirectDelayMs);
       } catch (err) {
+        clearTimeout(timeoutId);
         resetButton();
-        form.submit();
+
+        if (err && err.name === "AbortError") {
+          showErrorAlert(
+            "Permintaan login terlalu lama (timeout). Cek server Apache/MySQL atau sesi.",
+          );
+        } else {
+          showErrorAlert(
+            "Koneksi ke server terganggu saat mengirim form. Coba lagi.",
+          );
+        }
       }
     });
 
